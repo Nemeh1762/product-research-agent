@@ -1,0 +1,22 @@
+# secrets
+.env
+.env.local
+
+# python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# database files
+*.db
+
+# node / next
+node_modules/
+.next/
+out/
+
+# editors / OS
+.vscode/
+.idea/
+.DS_Store
