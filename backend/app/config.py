@@ -1,0 +1,35 @@
+"""All settings and safety limits live here, so they are easy to find and change.
+
+Values come from environment variables (.env). The agent limits below are plain
+constants on purpose: the brief asks for timeouts, bounded retries and a maximum
+number of agent steps, and keeping them in one place makes them easy to show.
+"""
+
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+
+class Settings(BaseSettings):
+    # Read from ../.env (the repo root) or from real environment variables.
+    model_config = SettingsConfigDict(env_file=("../.env", ".env"), extra="ignore")
+
+    # LLM
+    llm_provider: str = "gemini"
+    llm_model: str = ""
+    llm_api_key: str = ""
+
+    # Live product source
+    bestbuy_api_key: str = ""
+
+    # App
+    database_url: str = "sqlite:///./data/app.db"
+    frontend_origin: str = "http://localhost:3000"
+
+    # Agent safety limits
+    max_agent_steps: int = 6          # stop the agent loop after this many steps
+    tool_timeout_seconds: float = 8   # per external API call
+    llm_timeout_seconds: float = 30   # per LLM call
+    max_retries: int = 2              # retries on timeout / 5xx only
+    stale_after_days: int = 7         # a price older than this is flagged "stale"
+
+
+settings = Settings()

@@ -14,7 +14,7 @@ prices or availability.
 | Dashboard | Next.js + TypeScript + Tailwind         | `frontend/` |
 | API/agent | Python + FastAPI + Pydantic             | `backend/`  |
 | Storage   | SQLite via SQLModel                     | `backend/`  |
-| LLM       | behind one adapter (`backend/app/llm.py`) | `backend/`  |
+| LLM       | Google Gemini (free tier), behind one adapter so it can be swapped | `backend/` |
 
 ## Run it locally
 
