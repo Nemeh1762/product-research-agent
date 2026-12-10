@@ -3,12 +3,23 @@
 Interactive API docs are generated automatically at http://localhost:8000/docs
 """
 
+from contextlib import asynccontextmanager
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.config import settings
+from app.db import init_db
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    init_db()  # create tables + load the seed catalog on first start
+    yield
+
 
 app = FastAPI(
+    lifespan=lifespan,
     title="Product Research Agent API",
     version="0.1.0",
     description="Search, compare and recommend products with traceable sources.",

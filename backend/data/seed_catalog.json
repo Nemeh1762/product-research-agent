@@ -1,0 +1,839 @@
+[
+  {
+    "id": "seed-001",
+    "name": "Zentek AirBook 14",
+    "brand": "Zentek",
+    "category": "laptop",
+    "price": 601.06,
+    "currency": "JOD",
+    "availability": "in_stock",
+    "url": "https://example.com/seed/ammandigital/zen-airbook14",
+    "price_updated_at": "2026-12-08T00:00:00+00:00",
+    "specs": {
+      "ram_gb": 16,
+      "storage_gb": 512,
+      "cpu": "Z7",
+      "screen_in": 14,
+      "weight_kg": 1.3
+    },
+    "model_number": "ZEN-AIRBOOK14"
+  },
+  {
+    "id": "seed-002",
+    "name": "Zentek AirBook 14",
+    "brand": "Zentek",
+    "category": "laptop",
+    "price": 869.14,
+    "currency": "USD",
+    "availability": "in_stock",
+    "url": "https://example.com/seed/novamart/zen-airbook14",
+    "price_updated_at": "2026-11-28T00:00:00+00:00",
+    "specs": {
+      "ram_gb": 16,
+      "storage_gb": 512,
+      "cpu": "Z7",
+      "screen_in": 14,
+      "weight_kg": 1.3
+    },
+    "model_number": "ZEN-AIRBOOK14"
+  },
+  {
+    "id": "seed-003",
+    "name": "Zentek AirBook 16",
+    "brand": "Zentek",
+    "category": "laptop",
+    "price": 874.64,
+    "currency": "JOD",
+    "availability": "in_stock",
+    "url": "https://example.com/seed/ammandigital/zen-airbook16",
+    "price_updated_at": "2026-12-05T00:00:00+00:00",
+    "specs": {
+      "ram_gb": 16,
+      "storage_gb": 1024,
+      "cpu": "Z7",
+      "screen_in": 16,
+      "weight_kg": 1.8
+    },
+    "model_number": "ZEN-AIRBOOK16"
+  },
+  {
+    "id": "seed-004",
+    "name": "Orion Strike G15",
+    "brand": "Orion",
+    "category": "laptop",
+    "price": 902.7,
+    "currency": "JOD",
+    "availability": "in_stock",
+    "url": "https://example.com/seed/ammandigital/ori-strikeg15",
+    "price_updated_at": "2026-12-10T00:00:00+00:00",
+    "specs": {
+      "ram_gb": 32,
+      "storage_gb": 1024,
+      "cpu": "O9",
+      "gpu": "RX-70",
+      "screen_in": 15.6,
+      "weight_kg": 2.4
+    },
+    "model_number": "ORI-STRIKEG15"
+  },
+  {
+    "id": "seed-005",
+    "name": "Orion Strike G15",
+    "brand": "Orion",
+    "category": "laptop",
+    "price": 4896.46,
+    "currency": "SAR",
+    "availability": "in_stock",
+    "url": "https://example.com/seed/souqtech/ori-strikeg15",
+    "price_updated_at": "2026-12-05T00:00:00+00:00",
+    "specs": {
+      "ram_gb": 32,
+      "storage_gb": 1024,
+      "cpu": "O9",
+      "gpu": "RX-70",
+      "screen_in": 15.6,
+      "weight_kg": 2.4
+    },
+    "model_number": "ORI-STRIKEG15"
+  },
+  {
+    "id": "seed-006",
+    "name": "Orion Strike G17",
+    "brand": "Orion",
+    "category": "laptop",
+    "price": 1229.4,
+    "currency": "JOD",
+    "availability": "out_of_stock",
+    "url": "https://example.com/seed/ammandigital/ori-strikeg17",
+    "price_updated_at": "2026-11-28T00:00:00+00:00",
+    "specs": {
+      "ram_gb": 32,
+      "storage_gb": 2048,
+      "cpu": "O9",
+      "gpu": "RX-80",
+      "screen_in": 17.3,
+      "weight_kg": 2.9
+    },
+    "model_number": "ORI-STRIKEG17"
+  },
+  {
+    "id": "seed-007",
+    "name": "Lumio WorkPad 13",
+    "brand": "Lumio",
+    "category": "laptop",
+    "price": 655.95,
+    "currency": "USD",
+    "availability": "in_stock",
+    "url": "https://example.com/seed/novamart/lum-workpad13",
+    "price_updated_at": "2026-11-10T00:00:00+00:00",
+    "specs": {
+      "ram_gb": 8,
+      "storage_gb": 256,
+      "cpu": "L5",
+      "screen_in": 13.3,
+      "weight_kg": 1.2
+    },
+    "model_number": "LUM-WORKPAD13"
+  },
+  {
+    "id": "seed-008",
+    "name": "Lumio WorkPad 13",
+    "brand": "Lumio",
+    "category": "laptop",
+    "price": 2509.33,
+    "currency": "SAR",
+    "availability": "out_of_stock",
+    "url": "https://example.com/seed/souqtech/lum-workpad13",
+    "price_updated_at": "2026-12-09T00:00:00+00:00",
+    "specs": {
+      "ram_gb": 8,
+      "storage_gb": 256,
+      "cpu": "L5",
+      "screen_in": 13.3,
+      "weight_kg": 1.2
+    },
+    "model_number": "LUM-WORKPAD13"
+  },
+  {
+    "id": "seed-009",
+    "name": "Lumio WorkPad 15",
+    "brand": "Lumio",
+    "category": "laptop",
+    "price": 2733.88,
+    "currency": "SAR",
+    "availability": "in_stock",
+    "url": "https://example.com/seed/souqtech/lum-workpad15",
+    "price_updated_at": "2026-12-09T00:00:00+00:00",
+    "specs": {
+      "ram_gb": 16,
+      "storage_gb": 512,
+      "cpu": "L5",
+      "screen_in": 15.6,
+      "weight_kg": 1.7
+    },
+    "model_number": "LUM-WORKPAD15"
+  },
+  {
+    "id": "seed-010",
+    "name": "Kestrel Student 14",
+    "brand": "Kestrel",
+    "category": "laptop",
+    "price": 422.82,
+    "currency": "USD",
+    "availability": "in_stock",
+    "url": "https://example.com/seed/novamart/kes-student14",
+    "price_updated_at": "2026-12-08T00:00:00+00:00",
+    "specs": {
+      "ram_gb": 8,
+      "storage_gb": 256,
+      "cpu": "K3",
+      "screen_in": 14,
+      "weight_kg": 1.5
+    },
+    "model_number": "KES-STUDENT14"
+  },
+  {
+    "id": "seed-011",
+    "name": "Kestrel Student 14",
+    "brand": "Kestrel",
+    "category": "laptop",
+    "price": null,
+    "currency": "JOD",
+    "availability": "in_stock",
+    "url": "https://example.com/seed/ammandigital/kes-student14",
+    "price_updated_at": "2026-11-10T00:00:00+00:00",
+    "specs": {
+      "ram_gb": 8,
+      "storage_gb": 256,
+      "cpu": "K3",
+      "screen_in": 14,
+      "weight_kg": 1.5
+    },
+    "model_number": "KES-STUDENT14"
+  },
+  {
+    "id": "seed-012",
+    "name": "Kestrel Creator 16",
+    "brand": "Kestrel",
+    "category": "laptop",
+    "price": 1128.17,
+    "currency": "JOD",
+    "availability": "out_of_stock",
+    "url": "https://example.com/seed/ammandigital/kes-creator16",
+    "price_updated_at": "2026-12-10T00:00:00+00:00",
+    "specs": {
+      "ram_gb": 32,
+      "storage_gb": 1024,
+      "cpu": "K9",
+      "gpu": "RX-70",
+      "screen_in": 16,
+      "weight_kg": 2.1
+    },
+    "model_number": "KES-CREATOR16"
+  },
+  {
+    "id": "seed-013",
+    "name": "Zentek Z Phone 12",
+    "brand": "Zentek",
+    "category": "phone",
+    "price": 830.58,
+    "currency": "USD",
+    "availability": null,
+    "url": "https://example.com/seed/novamart/zen-zphone12",
+    "price_updated_at": "2026-12-05T00:00:00+00:00",
+    "specs": {
+      "storage_gb": 256,
+      "ram_gb": 8,
+      "camera_mp": 50,
+      "battery_mah": 4800,
+      "screen_in": 6.4
+    },
+    "model_number": "ZEN-ZPHONE12"
+  },
+  {
+    "id": "seed-014",
+    "name": "Zentek Z Phone 12",
+    "brand": "Zentek",
+    "category": "phone",
+    "price": 3024.06,
+    "currency": "SAR",
+    "availability": "in_stock",
+    "url": "https://example.com/seed/souqtech/zen-zphone12",
+    "price_updated_at": "2026-11-28T00:00:00+00:00",
+    "specs": {
+      "storage_gb": 256,
+      "ram_gb": 8,
+      "camera_mp": 50,
+      "battery_mah": 4800,
+      "screen_in": 6.4
+    },
+    "model_number": "ZEN-ZPHONE12"
+  },
+  {
+    "id": "seed-015",
+    "name": "Zentek Z Phone 12 Pro",
+    "brand": "Zentek",
+    "category": "phone",
+    "price": 1120.27,
+    "currency": "USD",
+    "availability": "in_stock",
+    "url": "https://example.com/seed/novamart/zen-zphone12pro",
+    "price_updated_at": "2026-11-10T00:00:00+00:00",
+    "specs": {
+      "storage_gb": 512,
+      "ram_gb": 12,
+      "camera_mp": 200,
+      "battery_mah": 5000,
+      "screen_in": 6.8
+    },
+    "model_number": "ZEN-ZPHONE12PRO"
+  },
+  {
+    "id": "seed-016",
+    "name": "Lumio Lumi A5",
+    "brand": "Lumio",
+    "category": "phone",
+    "price": 312.15,
+    "currency": "USD",
+    "availability": "in_stock",
+    "url": "https://example.com/seed/novamart/lum-lumia5",
+    "price_updated_at": "2026-12-07T00:00:00+00:00",
+    "specs": {
+      "storage_gb": 128,
+      "ram_gb": 6,
+      "camera_mp": 48,
+      "battery_mah": 5000,
+      "screen_in": 6.5
+    },
+    "model_number": "LUM-LUMIA5"
+  },
+  {
+    "id": "seed-017",
+    "name": "Lumio Lumi A5",
+    "brand": "Lumio",
+    "category": "phone",
+    "price": 210.81,
+    "currency": "JOD",
+    "availability": "in_stock",
+    "url": "https://example.com/seed/ammandigital/lum-lumia5",
+    "price_updated_at": "2026-11-10T00:00:00+00:00",
+    "specs": {
+      "storage_gb": 128,
+      "ram_gb": 6,
+      "camera_mp": 48,
+      "battery_mah": 5000,
+      "screen_in": 6.5
+    },
+    "model_number": "LUM-LUMIA5"
+  },
+  {
+    "id": "seed-018",
+    "name": "Lumio Lumi A7",
+    "brand": "Lumio",
+    "category": "phone",
+    "price": 392.78,
+    "currency": "USD",
+    "availability": "in_stock",
+    "url": "https://example.com/seed/novamart/lum-lumia7",
+    "price_updated_at": "2026-12-09T00:00:00+00:00",
+    "specs": {
+      "storage_gb": 256,
+      "ram_gb": 8,
+      "camera_mp": 64,
+      "battery_mah": 5000,
+      "screen_in": 6.6
+    },
+    "model_number": "LUM-LUMIA7"
+  },
+  {
+    "id": "seed-019",
+    "name": "Orion Pulse X",
+    "brand": "Orion",
+    "category": "phone",
+    "price": 466.17,
+    "currency": "JOD",
+    "availability": "in_stock",
+    "url": "https://example.com/seed/ammandigital/ori-pulsex",
+    "price_updated_at": "2026-12-09T00:00:00+00:00",
+    "specs": {
+      "storage_gb": 256,
+      "ram_gb": 12,
+      "camera_mp": 50,
+      "battery_mah": 5500,
+      "screen_in": 6.7
+    },
+    "model_number": "ORI-PULSEX"
+  },
+  {
+    "id": "seed-020",
+    "name": "Orion Pulse X",
+    "brand": "Orion",
+    "category": "phone",
+    "price": 622.79,
+    "currency": "USD",
+    "availability": "in_stock",
+    "url": "https://example.com/seed/novamart/ori-pulsex",
+    "price_updated_at": "2026-12-07T00:00:00+00:00",
+    "specs": {
+      "storage_gb": 256,
+      "ram_gb": 12,
+      "camera_mp": 50,
+      "battery_mah": 5500,
+      "screen_in": 6.7
+    },
+    "model_number": "ORI-PULSEX"
+  },
+  {
+    "id": "seed-021",
+    "name": "Kestrel K Mini",
+    "brand": "Kestrel",
+    "category": "phone",
+    "price": 144.28,
+    "currency": "JOD",
+    "availability": "in_stock",
+    "url": "https://example.com/seed/ammandigital/kes-kmini",
+    "price_updated_at": "2026-12-09T00:00:00+00:00",
+    "specs": {
+      "storage_gb": 64,
+      "ram_gb": 4,
+      "camera_mp": 13,
+      "battery_mah": 4000,
+      "screen_in": 6.1
+    },
+    "model_number": "KES-KMINI"
+  },
+  {
+    "id": "seed-022",
+    "name": "Kestrel K Max",
+    "brand": "Kestrel",
+    "category": "phone",
+    "price": null,
+    "currency": "USD",
+    "availability": "in_stock",
+    "url": "https://example.com/seed/novamart/kes-kmax",
+    "price_updated_at": "2026-11-10T00:00:00+00:00",
+    "specs": {
+      "storage_gb": 256,
+      "ram_gb": 8,
+      "camera_mp": 108,
+      "battery_mah": 6000,
+      "screen_in": 6.9
+    },
+    "model_number": "KES-KMAX"
+  },
+  {
+    "id": "seed-023",
+    "name": "Kestrel K Max",
+    "brand": "Kestrel",
+    "category": "phone",
+    "price": 384.62,
+    "currency": "JOD",
+    "availability": "in_stock",
+    "url": "https://example.com/seed/ammandigital/kes-kmax",
+    "price_updated_at": "2026-12-10T00:00:00+00:00",
+    "specs": {
+      "storage_gb": 256,
+      "ram_gb": 8,
+      "camera_mp": 108,
+      "battery_mah": 6000,
+      "screen_in": 6.9
+    },
+    "model_number": "KES-KMAX"
+  },
+  {
+    "id": "seed-024",
+    "name": "Sonora Quiet 700",
+    "brand": "Sonora",
+    "category": "headphones",
+    "price": 258.62,
+    "currency": "JOD",
+    "availability": "in_stock",
+    "url": "https://example.com/seed/ammandigital/son-quiet700",
+    "price_updated_at": "2026-12-08T00:00:00+00:00",
+    "specs": {
+      "type": "over-ear",
+      "anc": true,
+      "battery_h": 30,
+      "wireless": true
+    },
+    "model_number": "SON-QUIET700"
+  },
+  {
+    "id": "seed-025",
+    "name": "Sonora Buds Pro",
+    "brand": "Sonora",
+    "category": "headphones",
+    "price": 139.32,
+    "currency": "JOD",
+    "availability": "out_of_stock",
+    "url": "https://example.com/seed/ammandigital/son-budspro",
+    "price_updated_at": "2026-11-28T00:00:00+00:00",
+    "specs": {
+      "type": "in-ear",
+      "anc": true,
+      "battery_h": 8,
+      "wireless": true
+    },
+    "model_number": "SON-BUDSPRO"
+  },
+  {
+    "id": "seed-026",
+    "name": "Sonora Buds Pro",
+    "brand": "Sonora",
+    "category": "headphones",
+    "price": 714.27,
+    "currency": "SAR",
+    "availability": null,
+    "url": "https://example.com/seed/souqtech/son-budspro",
+    "price_updated_at": "2026-12-09T00:00:00+00:00",
+    "specs": {
+      "type": "in-ear",
+      "anc": true,
+      "battery_h": 8,
+      "wireless": true
+    },
+    "model_number": "SON-BUDSPRO"
+  },
+  {
+    "id": "seed-027",
+    "name": "Sonora Buds Lite",
+    "brand": "Sonora",
+    "category": "headphones",
+    "price": 56.42,
+    "currency": "JOD",
+    "availability": "out_of_stock",
+    "url": "https://example.com/seed/ammandigital/son-budslite",
+    "price_updated_at": "2026-12-08T00:00:00+00:00",
+    "specs": {
+      "type": "in-ear",
+      "anc": false,
+      "battery_h": 6,
+      "wireless": true
+    },
+    "model_number": "SON-BUDSLITE"
+  },
+  {
+    "id": "seed-028",
+    "name": "Orion Studio M",
+    "brand": "Orion",
+    "category": "headphones",
+    "price": 103.89,
+    "currency": "JOD",
+    "availability": "out_of_stock",
+    "url": "https://example.com/seed/ammandigital/ori-studiom",
+    "price_updated_at": "2026-12-09T00:00:00+00:00",
+    "specs": {
+      "type": "over-ear",
+      "anc": false,
+      "battery_h": 0,
+      "wireless": false
+    },
+    "model_number": "ORI-STUDIOM"
+  },
+  {
+    "id": "seed-029",
+    "name": "Orion Studio M",
+    "brand": "Orion",
+    "category": "headphones",
+    "price": 531.32,
+    "currency": "SAR",
+    "availability": "in_stock",
+    "url": "https://example.com/seed/souqtech/ori-studiom",
+    "price_updated_at": "2026-12-10T00:00:00+00:00",
+    "specs": {
+      "type": "over-ear",
+      "anc": false,
+      "battery_h": 0,
+      "wireless": false
+    },
+    "model_number": "ORI-STUDIOM"
+  },
+  {
+    "id": "seed-030",
+    "name": "Lumio Travel ANC",
+    "brand": "Lumio",
+    "category": "headphones",
+    "price": 130.97,
+    "currency": "USD",
+    "availability": "out_of_stock",
+    "url": "https://example.com/seed/novamart/lum-travelanc",
+    "price_updated_at": "2026-11-10T00:00:00+00:00",
+    "specs": {
+      "type": "over-ear",
+      "anc": true,
+      "battery_h": 40,
+      "wireless": true
+    },
+    "model_number": "LUM-TRAVELANC"
+  },
+  {
+    "id": "seed-031",
+    "name": "Kestrel Sport Fit",
+    "brand": "Kestrel",
+    "category": "headphones",
+    "price": 41.25,
+    "currency": "JOD",
+    "availability": "out_of_stock",
+    "url": "https://example.com/seed/ammandigital/kes-sportfit",
+    "price_updated_at": "2026-12-05T00:00:00+00:00",
+    "specs": {
+      "type": "in-ear",
+      "anc": false,
+      "battery_h": 9,
+      "wireless": true
+    },
+    "model_number": "KES-SPORTFIT"
+  },
+  {
+    "id": "seed-032",
+    "name": "Kestrel Sport Fit",
+    "brand": "Kestrel",
+    "category": "headphones",
+    "price": 59.21,
+    "currency": "USD",
+    "availability": "in_stock",
+    "url": "https://example.com/seed/novamart/kes-sportfit",
+    "price_updated_at": "2026-12-05T00:00:00+00:00",
+    "specs": {
+      "type": "in-ear",
+      "anc": false,
+      "battery_h": 9,
+      "wireless": true
+    },
+    "model_number": "KES-SPORTFIT"
+  },
+  {
+    "id": "seed-033",
+    "name": "Vista View 24",
+    "brand": "Vista",
+    "category": "monitor",
+    "price": null,
+    "currency": "JOD",
+    "availability": "in_stock",
+    "url": "https://example.com/seed/ammandigital/vis-view24",
+    "price_updated_at": "2026-11-28T00:00:00+00:00",
+    "specs": {
+      "size_in": 24,
+      "resolution": "1920x1080",
+      "refresh_hz": 75,
+      "panel": "IPS"
+    },
+    "model_number": "VIS-VIEW24"
+  },
+  {
+    "id": "seed-034",
+    "name": "Vista View 27 QHD",
+    "brand": "Vista",
+    "category": "monitor",
+    "price": 202.11,
+    "currency": "JOD",
+    "availability": "in_stock",
+    "url": "https://example.com/seed/ammandigital/vis-view27qhd",
+    "price_updated_at": "2026-12-07T00:00:00+00:00",
+    "specs": {
+      "size_in": 27,
+      "resolution": "2560x1440",
+      "refresh_hz": 144,
+      "panel": "IPS"
+    },
+    "model_number": "VIS-VIEW27QHD"
+  },
+  {
+    "id": "seed-035",
+    "name": "Vista View 27 QHD",
+    "brand": "Vista",
+    "category": "monitor",
+    "price": 1115.02,
+    "currency": "SAR",
+    "availability": "in_stock",
+    "url": "https://example.com/seed/souqtech/vis-view27qhd",
+    "price_updated_at": "2026-11-28T00:00:00+00:00",
+    "specs": {
+      "size_in": 27,
+      "resolution": "2560x1440",
+      "refresh_hz": 144,
+      "panel": "IPS"
+    },
+    "model_number": "VIS-VIEW27QHD"
+  },
+  {
+    "id": "seed-036",
+    "name": "Vista View 32 4K",
+    "brand": "Vista",
+    "category": "monitor",
+    "price": 364.91,
+    "currency": "JOD",
+    "availability": "in_stock",
+    "url": "https://example.com/seed/ammandigital/vis-view324k",
+    "price_updated_at": "2026-12-05T00:00:00+00:00",
+    "specs": {
+      "size_in": 32,
+      "resolution": "3840x2160",
+      "refresh_hz": 60,
+      "panel": "VA"
+    },
+    "model_number": "VIS-VIEW324K"
+  },
+  {
+    "id": "seed-037",
+    "name": "Orion Arena 27",
+    "brand": "Orion",
+    "category": "monitor",
+    "price": 294.49,
+    "currency": "JOD",
+    "availability": "in_stock",
+    "url": "https://example.com/seed/ammandigital/ori-arena27",
+    "price_updated_at": "2026-12-05T00:00:00+00:00",
+    "specs": {
+      "size_in": 27,
+      "resolution": "2560x1440",
+      "refresh_hz": 240,
+      "panel": "OLED"
+    },
+    "model_number": "ORI-ARENA27"
+  },
+  {
+    "id": "seed-038",
+    "name": "Orion Arena 27",
+    "brand": "Orion",
+    "category": "monitor",
+    "price": 1433.92,
+    "currency": "SAR",
+    "availability": "in_stock",
+    "url": "https://example.com/seed/souqtech/ori-arena27",
+    "price_updated_at": "2026-11-10T00:00:00+00:00",
+    "specs": {
+      "size_in": 27,
+      "resolution": "2560x1440",
+      "refresh_hz": 240,
+      "panel": "OLED"
+    },
+    "model_number": "ORI-ARENA27"
+  },
+  {
+    "id": "seed-039",
+    "name": "Lumio Office 24",
+    "brand": "Lumio",
+    "category": "monitor",
+    "price": 103.91,
+    "currency": "JOD",
+    "availability": null,
+    "url": "https://example.com/seed/ammandigital/lum-office24",
+    "price_updated_at": "2026-12-05T00:00:00+00:00",
+    "specs": {
+      "size_in": 24,
+      "resolution": "1920x1080",
+      "refresh_hz": 60,
+      "panel": "IPS"
+    },
+    "model_number": "LUM-OFFICE24"
+  },
+  {
+    "id": "seed-040",
+    "name": "Zentek Slate 11",
+    "brand": "Zentek",
+    "category": "tablet",
+    "price": 424.11,
+    "currency": "JOD",
+    "availability": "in_stock",
+    "url": "https://example.com/seed/ammandigital/zen-slate11",
+    "price_updated_at": "2026-12-10T00:00:00+00:00",
+    "specs": {
+      "storage_gb": 128,
+      "screen_in": 11,
+      "stylus": true,
+      "cellular": false
+    },
+    "model_number": "ZEN-SLATE11"
+  },
+  {
+    "id": "seed-041",
+    "name": "Zentek Slate 11",
+    "brand": "Zentek",
+    "category": "tablet",
+    "price": 2348.33,
+    "currency": "SAR",
+    "availability": "in_stock",
+    "url": "https://example.com/seed/souqtech/zen-slate11",
+    "price_updated_at": "2026-11-10T00:00:00+00:00",
+    "specs": {
+      "storage_gb": 128,
+      "screen_in": 11,
+      "stylus": true,
+      "cellular": false
+    },
+    "model_number": "ZEN-SLATE11"
+  },
+  {
+    "id": "seed-042",
+    "name": "Zentek Slate 13",
+    "brand": "Zentek",
+    "category": "tablet",
+    "price": 851.31,
+    "currency": "USD",
+    "availability": "in_stock",
+    "url": "https://example.com/seed/novamart/zen-slate13",
+    "price_updated_at": "2026-12-05T00:00:00+00:00",
+    "specs": {
+      "storage_gb": 256,
+      "screen_in": 13,
+      "stylus": true,
+      "cellular": true
+    },
+    "model_number": "ZEN-SLATE13"
+  },
+  {
+    "id": "seed-043",
+    "name": "Lumio Tab 10",
+    "brand": "Lumio",
+    "category": "tablet",
+    "price": 237.68,
+    "currency": "USD",
+    "availability": "in_stock",
+    "url": "https://example.com/seed/novamart/lum-tab10",
+    "price_updated_at": "2026-11-10T00:00:00+00:00",
+    "specs": {
+      "storage_gb": 64,
+      "screen_in": 10.1,
+      "stylus": false,
+      "cellular": false
+    },
+    "model_number": "LUM-TAB10"
+  },
+  {
+    "id": "seed-044",
+    "name": "Lumio Tab 10",
+    "brand": "Lumio",
+    "category": "tablet",
+    "price": null,
+    "currency": "SAR",
+    "availability": "in_stock",
+    "url": "https://example.com/seed/souqtech/lum-tab10",
+    "price_updated_at": "2026-12-07T00:00:00+00:00",
+    "specs": {
+      "storage_gb": 64,
+      "screen_in": 10.1,
+      "stylus": false,
+      "cellular": false
+    },
+    "model_number": "LUM-TAB10"
+  },
+  {
+    "id": "seed-045",
+    "name": "Kestrel Kids Tab 8",
+    "brand": "Kestrel",
+    "category": "tablet",
+    "price": 447.73,
+    "currency": "SAR",
+    "availability": "out_of_stock",
+    "url": "https://example.com/seed/souqtech/kes-kidstab8",
+    "price_updated_at": "2026-12-05T00:00:00+00:00",
+    "specs": {
+      "storage_gb": 32,
+      "screen_in": 8,
+      "stylus": false,
+      "cellular": false
+    },
+    "model_number": "KES-KIDSTAB8"
+  }
+]
