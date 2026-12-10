@@ -32,4 +32,12 @@ class Settings(BaseSettings):
     stale_after_days: int = 7         # a price older than this is flagged "stale"
 
 
+# How compare_products ranks results. Each criterion scores 0 to 1; weights add up to 1.
+RANK_WEIGHTS = {
+    "price": 0.4,         # cheaper is better
+    "match": 0.3,         # has the keywords and specs the user asked for
+    "availability": 0.2,  # in stock is better
+    "freshness": 0.1,     # the price was updated recently
+}
+
 settings = Settings()

@@ -60,3 +60,28 @@ class FoundProduct(BaseModel):
     model_number: str | None = None
     # What the source did not tell us, e.g. ["price", "specs.gpu"].
     missing_fields: list[str] = Field(default_factory=list)
+
+
+class ComparedProduct(FoundProduct):
+    """A product after compare_products has converted, checked and scored it."""
+
+    price_converted: float | None = None       # in Comparison.currency
+    is_stale: bool = False                     # the price is too old to trust
+    has_price_conflict: bool = False           # other offers have a different price
+    other_offers: list[FoundProduct] = Field(default_factory=list)
+    score: float = 0
+    score_parts: dict[str, float] = Field(default_factory=dict)  # 0 to 1 per criterion
+    rank: int | None = None
+
+
+class ExcludedProduct(BaseModel):
+    product: ComparedProduct
+    reason: str                                # "over budget" / "under budget"
+
+
+class Comparison(BaseModel):
+    currency: str                              # every price_converted is in this
+    rates_date: str
+    products: list[ComparedProduct]            # best first
+    excluded: list[ExcludedProduct]
+    warnings: list[str]
