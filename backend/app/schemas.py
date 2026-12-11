@@ -45,7 +45,7 @@ class SearchQuery(BaseModel):
 class FoundProduct(BaseModel):
     """One product, in the same shape whichever source it came from."""
 
-    source: str                                # "seed" / "bestbuy" / "ebay"
+    source: str                                # "dummyjson" / "seed"
     source_id: str
     name: str
     brand: str | None = None

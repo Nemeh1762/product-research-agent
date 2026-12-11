@@ -12,7 +12,6 @@ def test_health_does_not_leak_keys():
     body = client.get("/api/health").json()
     assert body["status"] == "ok"
     assert "llm_api_key" not in body
-    assert "bestbuy_api_key" not in body
 
 
 def test_valid_search_request():

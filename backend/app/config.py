@@ -17,9 +17,6 @@ class Settings(BaseSettings):
     llm_model: str = ""
     llm_api_key: str = ""
 
-    # Live product source
-    bestbuy_api_key: str = ""
-
     # App
     database_url: str = "sqlite:///./data/app.db"
     frontend_origin: str = "http://localhost:3000"

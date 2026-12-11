@@ -62,7 +62,7 @@ class ToolCall(SQLModel, table=True):
 class Product(SQLModel, table=True):
     id: int | None = Field(default=None, primary_key=True)
     search_id: int = Field(foreign_key="search.id", index=True)
-    source: str                                # "bestbuy" / "ebay" / "seed"
+    source: str                                # "dummyjson" / "seed"
     source_id: str
     name: str
     price: float | None = None

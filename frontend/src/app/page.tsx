@@ -10,7 +10,7 @@ const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
 type Health = {
   status: string;
   llm_configured: boolean;
-  bestbuy_configured: boolean;
+  live_source: string;
 };
 
 export default function Home() {
@@ -39,7 +39,7 @@ export default function Home() {
           <ul className="mt-2 space-y-1">
             <li>Backend: {health.status}</li>
             <li>LLM key set: {health.llm_configured ? "yes" : "no"}</li>
-            <li>Best Buy key set: {health.bestbuy_configured ? "yes" : "no"}</li>
+            <li>Live product source: {health.live_source}</li>
           </ul>
         )}
       </section>

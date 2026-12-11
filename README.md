@@ -3,7 +3,7 @@
 Project 01 of the Grids Apps AI & Automation training assignment.
 
 The agent takes a shopping request in Arabic or English (category, budget, currency, specs),
-searches a real product API plus a seeded catalog, and returns a ranked comparison with a
+searches a live product API (DummyJSON) plus a seeded catalog, and returns a ranked comparison with a
 recommendation where every price and stock status comes from a cited source. It never invents
 prices or availability.
 
@@ -15,6 +15,16 @@ prices or availability.
 | API/agent | Python + FastAPI + Pydantic             | `backend/`  |
 | Storage   | SQLite via SQLModel                     | `backend/`  |
 | LLM       | Google Gemini (free tier), behind one adapter so it can be swapped | `backend/` |
+
+## Data sources
+
+| Source | What it is | Key |
+| --- | --- | --- |
+| [DummyJSON](https://dummyjson.com/docs/products) | Live HTTP API with **sample** products | none |
+| Seeded catalog | Our own fictional products, in USD, JOD and SAR | none |
+
+Neither source has real shop prices. Every result is labelled with its source. Details and
+limits are in `docs/architecture.md`.
 
 ## Run it locally
 

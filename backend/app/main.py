@@ -40,5 +40,5 @@ def health() -> dict:
     return {
         "status": "ok",
         "llm_configured": bool(settings.llm_provider and settings.llm_api_key),
-        "bestbuy_configured": bool(settings.bestbuy_api_key),
+        "live_source": "dummyjson",  # needs no key
     }
