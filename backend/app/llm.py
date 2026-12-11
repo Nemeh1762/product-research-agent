@@ -11,9 +11,9 @@ from dataclasses import dataclass
 from typing import Protocol
 
 import httpx
-from tenacity import Retrying, retry_if_exception, stop_after_attempt, wait_exponential
 
 from app.config import settings
+from app.retry import DEFAULT_WAIT, with_retries
 
 GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
 
@@ -36,20 +36,13 @@ class LLM(Protocol):
     def generate_json(self, system: str, user: str, schema: dict) -> LLMReply: ...
 
 
-def is_temporary(error: BaseException) -> bool:
-    """Retry only what may work a moment later: timeouts and server errors (5xx)."""
-    if isinstance(error, httpx.HTTPStatusError):
-        return error.response.status_code >= 500
-    return isinstance(error, httpx.TimeoutException)
-
-
 class GeminiLLM:
     def __init__(
         self,
         api_key: str,
         model: str,
         transport: httpx.BaseTransport | None = None,  # tests replace the network here
-        wait=wait_exponential(multiplier=0.5, max=4),  # 0.5s, then 1s
+        wait=DEFAULT_WAIT,  # tests skip the waiting
     ):
         if not api_key or not model:
             raise LLMError("LLM_API_KEY and LLM_MODEL must be set in .env")
@@ -73,14 +66,8 @@ class GeminiLLM:
         return self._read(self._post(body))
 
     def _post(self, body: dict) -> dict:
-        retrying = Retrying(
-            stop=stop_after_attempt(1 + settings.max_retries),  # 1 try + the retries
-            wait=self.wait,
-            retry=retry_if_exception(is_temporary),
-            reraise=True,  # after the last try, raise the real error
-        )
         try:
-            return retrying(self._post_once, body)
+            return with_retries(self._post_once, body, wait=self.wait)
         except httpx.TimeoutException as e:
             raise LLMError("The LLM did not answer in time") from e
         except httpx.HTTPStatusError as e:
