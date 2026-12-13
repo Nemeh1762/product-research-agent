@@ -226,6 +226,19 @@ def test_time_limit_is_checked_between_steps(session):
     assert any("time limit" in w for w in result.warnings)
 
 
+def test_all_warnings_reach_the_top_level_list(session):
+    vague = json.dumps({"category": "laptop", "budget_max": 1000, "ambiguities": ["Around 1000 is vague"]})
+    result, _ = run(session, vague, *GOOD_PLAN)
+    assert result.warnings[0] == "Around 1000 is vague"         # from the intent
+    assert any("assumed to be in USD" in w for w in result.warnings)  # from compare_products
+
+
+def test_planner_failing_before_any_search_does_not_blame_the_sources(session):
+    result, _ = run(session, LAPTOP, LLMError("quota"))
+    assert result.status == "failed"
+    assert len(result.warnings) == 1 and "planner failed" in result.warnings[0]
+
+
 def test_planner_failure_keeps_what_was_found(session):
     result, _ = run(session, LAPTOP, step("search_catalog"), LLMError("quota"))
     assert result.status == "done"

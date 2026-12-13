@@ -97,6 +97,7 @@ class Agent:
         if self.request.category == "unknown":
             self.warnings += self.request.ambiguities or ["Please say which product you want."]
             return self.end("needs_clarification")
+        self.warnings += self.request.ambiguities  # e.g. "the currency is missing"
 
         # 2. Let the planner choose tools, within the limits.
         self.loop()
@@ -111,7 +112,8 @@ class Agent:
             if tool not in self.found:
                 self.warnings.append(f"{tool} could not be used: {error}")
         if not self.found:
-            self.warnings.append("No product source could be searched, so there are no results.")
+            if self.failed:  # only blame the sources if they really failed
+                self.warnings.append("No product source could be searched, so there are no results.")
             return self.end("failed")
         return self.end("done")
 
@@ -222,6 +224,9 @@ class Agent:
         self.search.tokens_out = (self.search.tokens_out or 0) + tokens_out
 
     def end(self, status: str) -> SearchResponse:
+        # One list for the dashboard: the agent's warnings and the comparison's, without repeats.
+        if self.comparison:
+            self.warnings = list(dict.fromkeys(self.warnings + self.comparison.warnings))
         self.search.status = status
         self.search.latency_ms = int((self.clock() - self.start) * 1000)
         if self.comparison:
