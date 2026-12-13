@@ -23,6 +23,7 @@ class Settings(BaseSettings):
 
     # Agent safety limits
     max_agent_steps: int = 6          # stop the agent loop after this many steps
+    max_agent_seconds: float = 60     # checked between steps, so one slow step can overrun it
     tool_timeout_seconds: float = 8   # per external API call
     llm_timeout_seconds: float = 30   # per LLM call
     max_retries: int = 2              # retries on timeout / 5xx only

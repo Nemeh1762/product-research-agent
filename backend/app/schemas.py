@@ -85,3 +85,27 @@ class Comparison(BaseModel):
     products: list[ComparedProduct]            # best first
     excluded: list[ExcludedProduct]
     warnings: list[str]
+
+
+class TraceStep(BaseModel):
+    """One step of the agent, as the dashboard shows it."""
+
+    step: int
+    tool: str
+    status: str                                # ok / error / rejected
+    reason: str = ""                           # why the planner chose it
+    summary: str | None = None                 # e.g. "8 products", never product names
+    error: str | None = None
+    duration_ms: int | None = None
+
+
+class SearchResponse(BaseModel):
+    """What POST /api/search returns."""
+
+    search_id: int
+    status: str                                # done / failed / needs_clarification
+    request: SearchRequest | None = None
+    comparison: Comparison | None = None
+    warnings: list[str] = Field(default_factory=list)
+    trace: list[TraceStep] = Field(default_factory=list)
+    latency_ms: int | None = None
