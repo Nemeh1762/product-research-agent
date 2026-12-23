@@ -237,7 +237,7 @@ class Agent:
     def nothing_matched(self) -> str:
         excluded = len(self.comparison.excluded)
         if excluded:
-            return f"No product fits the request. {excluded} matched but were outside the budget."
+            return f"No product fits the request. {excluded} possible matches were outside the budget."
         return "No product fits the request."
 
     # --- What the planner sees ---
