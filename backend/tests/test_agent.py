@@ -121,7 +121,8 @@ def test_planner_never_sees_product_names(session):
 def test_planner_cannot_change_the_requirements(session):
     # The planner adds its own arguments. They are ignored: only "tool" and "reason" count.
     sneaky = json.dumps({"tool": "search_catalog", "reason": "x", "specs": {}, "category": "phone"})
-    result, _ = run(session, LAPTOP, sneaky, step("compare_products"), step("finish"), live=live_down)
+    result, _ = run(session, LAPTOP, sneaky, step("search_live_api"), step("compare_products"),
+                    step("finish"), live=live_down)
 
     assert {p.category for p in result.comparison.products} == {"laptop"}
     # The 16 GB rule still applied: the 8 GB laptops are not there.
@@ -139,7 +140,7 @@ def test_invalid_choice_is_rejected_and_costs_a_step(session, bad):
 
 def test_repeating_a_successful_search_is_rejected(session):
     result, _ = run(session, LAPTOP, step("search_catalog"), step("search_catalog"),
-                    step("compare_products"), step("finish"))
+                    step("search_live_api"), step("compare_products"), step("finish"))
     assert tools(result)[1] == ("search_catalog", "rejected")
 
 
@@ -151,7 +152,7 @@ def test_a_failed_source_may_be_retried(session):
         return live_down(args) if len(calls) == 1 else live_ok(args)
 
     result, _ = run(session, LAPTOP, step("search_live_api"), step("search_live_api"),
-                    step("compare_products"), step("finish"), live=down_then_up)
+                    step("search_catalog"), step("compare_products"), step("finish"), live=down_then_up)
     assert tools(result)[:2] == [("search_live_api", "error"), ("search_live_api", "ok")]
     assert result.warnings == []  # it worked in the end
 
@@ -168,10 +169,24 @@ def test_steps_in_the_wrong_order_are_rejected(session, plan, rejected):
     assert tools(result)[0] == (rejected, "rejected")
 
 
+def test_finishing_with_an_untried_source_is_rejected(session):
+    result, _ = run(session, LAPTOP, step("search_catalog"), step("finish"),
+                    step("search_live_api"), step("compare_products"), step("finish"))
+    assert tools(result)[1] == ("finish", "rejected")
+    assert "search_live_api" in result.trace[1].error  # the planner is told what is left
+    assert tools(result)[-1] == ("finish", "ok")
+
+
+def test_a_failed_source_counts_as_tried(session):
+    result, _ = run(session, LAPTOP, step("search_live_api"), step("search_catalog"),
+                    step("compare_products"), step("finish"), live=live_down)
+    assert tools(result)[-1] == ("finish", "ok")
+
+
 def test_comparing_twice_with_nothing_new_is_rejected(session):
-    result, _ = run(session, LAPTOP, step("search_catalog"), step("compare_products"),
-                    step("compare_products"), step("finish"))
-    assert tools(result)[2] == ("compare_products", "rejected")
+    result, _ = run(session, LAPTOP, step("search_live_api"), step("search_catalog"),
+                    step("compare_products"), step("compare_products"), step("finish"))
+    assert tools(result)[3] == ("compare_products", "rejected")
 
 
 # --- Sources failing ---
