@@ -179,8 +179,9 @@ function ResultView({ result, t, openRank, setOpenRank, goToProduct, onError }: 
       )}
       {warnings.length > 0 && (
         <Panel title={t.warnings}>
-          <ul className="list-disc space-y-1 ps-5 text-sm">
-            {warnings.map((w) => <li key={w} dir="auto">{w}</li>)}
+          {/* The backend writes these in English. */}
+          <ul dir="ltr" className="list-disc space-y-1 ps-5 text-sm">
+            {warnings.map((w) => <li key={w}>{w}</li>)}
           </ul>
         </Panel>
       )}
