@@ -23,6 +23,8 @@ class Settings(BaseSettings):
     # App
     database_url: str = "sqlite:///./data/app.db"
     frontend_origin: str = "http://localhost:3000"
+    # If set, every request must send it in the X-Access-Key header. Empty = open, for local use.
+    access_key: str = ""
 
     # Agent safety limits
     max_agent_steps: int = 6          # stop the agent loop after this many steps

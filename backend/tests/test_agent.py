@@ -12,7 +12,7 @@ from datetime import datetime, timezone
 import pytest
 from sqlmodel import Session, SQLModel, create_engine, select
 
-from app.agent import run_agent
+from app.agent import cost_usd, run_agent
 from app.db import load_seed_catalog
 from app.llm import LLMError, LLMReply
 from app.models import Product, RecommendationRow, Search, ToolCall
@@ -323,3 +323,9 @@ def test_intent_failure_is_failed(session):
     result, _ = run(session, LLMError("The LLM did not answer in time"))
     assert result.status == "failed" and result.request is None
     assert session.get(Search, result.search_id).status == "failed"
+
+
+def test_cost_is_estimated_from_the_tokens():
+    search = Search(raw_query="x", model="gemini-3.5-flash-lite", tokens_in=1_000_000, tokens_out=100_000)
+    assert cost_usd(search) == 0.55  # 0.30 + 0.1 x 2.50
+    assert cost_usd(Search(raw_query="x", model="unknown-model", tokens_in=5)) is None
