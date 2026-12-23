@@ -1,11 +1,12 @@
 """Database tables (SQLModel = SQLAlchemy tables + Pydantic validation in one class).
 
-Five tables:
+Six tables:
 - CatalogItem:     our own seeded catalog (the second data source)
 - Search:          one row per user request, with LLM usage numbers
 - ToolCall:        every tool the agent ran (this is the "agent trace")
 - Product:         normalised product records found for a search
-- Recommendation:  the final answer, with the product ids it cites
+- RecommendationRow: the final answer, with the product ids it cites
+- SavedResponse:   the exact answer the user saw, for the history and the export
 """
 
 from datetime import datetime, timezone
@@ -79,10 +80,20 @@ class Product(SQLModel, table=True):
     rank: int | None = None
 
 
-class Recommendation(SQLModel, table=True):
+class RecommendationRow(SQLModel, table=True):
+    __tablename__ = "recommendation"
+
     id: int | None = Field(default=None, primary_key=True)
     search_id: int = Field(foreign_key="search.id", index=True)
     top_product_id: int | None = Field(default=None, foreign_key="product.id")
     rationale: str
     cited_product_ids: list = Field(default_factory=list, sa_column=Column(JSON))
     warnings: list = Field(default_factory=list, sa_column=Column(JSON))
+
+
+class SavedResponse(SQLModel, table=True):
+    """The full SearchResponse as JSON. The other tables are for queries and reports; this one
+    makes an old search open exactly as it looked, even if the ranking rules changed since."""
+
+    search_id: int = Field(foreign_key="search.id", primary_key=True)
+    body: dict = Field(sa_column=Column(JSON))

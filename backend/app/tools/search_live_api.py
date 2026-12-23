@@ -19,7 +19,7 @@ from app.schemas import FoundProduct
 from app.tools.search_catalog import SearchCatalogArgs, count_keywords
 from app.tools.spec_filter import check_specs
 
-BASE_URL = "https://dummyjson.com/products"
+PRODUCT_PAGE = "https://dummyjson.com/products"
 FIELDS = "title,brand,category,price,availabilityStatus,tags,meta"
 
 # DummyJSON never states a currency, so this is an assumption. It is flagged in
@@ -95,7 +95,7 @@ def fetch(word: str, transport: httpx.BaseTransport | None, wait) -> list[RawPro
         def get_once() -> RawReply:
             # limit=0 means "all results".
             params = {"q": word, "limit": 0, "select": FIELDS}
-            response = client.get(f"{BASE_URL}/search", params=params)
+            response = client.get(f"{settings.live_api_url}/search", params=params)
             response.raise_for_status()
             return RawReply.model_validate_json(response.content)
 
@@ -130,7 +130,7 @@ def to_found_product(raw: RawProduct, category: str, missing_specs: list[str]) -
         price=raw.price,
         currency=ASSUMED_CURRENCY,
         availability=availability,
-        url=f"{BASE_URL}/{raw.id}",
+        url=f"{PRODUCT_PAGE}/{raw.id}",
         retrieved_at=utc_now(),
         price_updated_at=raw.meta.updatedAt,  # when the product record last changed
         model_number=None,                    # its "sku" is an internal shop code, not a model number

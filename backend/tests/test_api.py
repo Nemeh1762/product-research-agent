@@ -38,7 +38,7 @@ def test_search_returns_ranked_products_and_trace(client):
     assert body["status"] == "done"
     assert body["request"]["category"] == "laptop"
     assert body["comparison"]["products"][0]["rank"] == 1
-    assert [s["tool"] for s in body["trace"]] == ["search_live_api", "search_catalog", "compare_products", "finish"]
+    assert [s["tool"] for s in body["trace"]] == ["search_live_api", "search_catalog", "compare_products", "finish", "recommend"]
 
 
 @pytest.mark.parametrize("query", ["", "x", "a" * 501])

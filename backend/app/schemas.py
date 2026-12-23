@@ -87,6 +87,21 @@ class Comparison(BaseModel):
     warnings: list[str]
 
 
+class Claim(BaseModel):
+    """One sentence of the recommendation, with the products it is based on."""
+
+    text: str
+    cites: list[int]                           # ranks in Comparison.products
+
+
+class Recommendation(BaseModel):
+    winner_rank: int                           # chosen by our code, never by the LLM
+    headline: str
+    claims: list[Claim]
+    cautions: list[str]                        # what the user should check before buying
+    written_by: Literal["llm", "template"]     # who wrote the claims
+
+
 class TraceStep(BaseModel):
     """One step of the agent, as the dashboard shows it."""
 
@@ -100,12 +115,32 @@ class TraceStep(BaseModel):
 
 
 class SearchResponse(BaseModel):
-    """What POST /api/search returns."""
+    """What POST /api/search returns, and what the history gives back later."""
 
     search_id: int
+    query: str
+    created_at: datetime
     status: str                                # done / failed / needs_clarification
     request: SearchRequest | None = None
     comparison: Comparison | None = None
+    recommendation: Recommendation | None = None  # None when nothing matched
     warnings: list[str] = Field(default_factory=list)
     trace: list[TraceStep] = Field(default_factory=list)
     latency_ms: int | None = None
+    model: str | None = None
+    prompt_version: str | None = None
+    tokens_in: int = 0
+    tokens_out: int = 0
+    est_cost_usd: float | None = None          # at paid prices; the free tier costs nothing
+
+
+class SearchSummary(BaseModel):
+    """One line of the search history."""
+
+    search_id: int
+    query: str
+    created_at: datetime
+    status: str
+    category: str | None = None
+    headline: str | None = None                # the recommendation, in one line
+    result_count: int = 0
