@@ -33,6 +33,9 @@ DOCS = BACKEND.parent / "docs"
 FIELDS = ["category", "budget_min", "budget_max", "currency", "specs"]
 
 
+RATE_LIMIT_RETRIES = 2
+
+
 class OfflineLLM:
     """Stands in for Gemini with --offline: gives the labelled request and a fixed plan.
 
@@ -51,6 +54,11 @@ class OfflineLLM:
 
 def offline_source(args):
     raise SourceUnavailable("Offline run")
+
+
+def hit_rate_limit(result: SearchResponse) -> bool:
+    """The free tier's limit per minute says nothing about quality, so such a query is run again."""
+    return "HTTP 429" in " ".join([*result.warnings, *(step.error or "" for step in result.trace)])
 
 
 # --- Measuring one query ---
@@ -186,9 +194,20 @@ def main() -> None:
             if rows and not args.offline:
                 time.sleep(args.pause)
             llm = OfflineLLM(case) if args.offline else get_llm()
-            result = run_agent(case["query"], llm, session, live_search=offline_source if args.offline else None)
+            live_search = offline_source if args.offline else None
+            result = run_agent(case["query"], llm, session, live_search=live_search)
+            for _ in range(RATE_LIMIT_RETRIES):
+                if not hit_rate_limit(result):
+                    break
+                print(f"{case['id']}/{len(cases)}: free tier limit reached, waiting a minute...")
+                time.sleep(60)
+                result = run_agent(case["query"], llm, session, live_search=live_search)
             rows.append(measure(case, result))
             print(f"{case['id']}/{len(cases)}: {result.status}, {rows[-1]['headline']}")
+            if result.status == "failed":
+                print("   Why:", " ".join(result.warnings))
+                if len(rows) == 1:  # a wrong key or model fails every query, so do not wait for all
+                    raise SystemExit("Stopped: the first query failed. Fix the reason above, then run again.")
 
     out = DOCS / f"evaluation-{'offline' if args.offline else 'live'}.md"
     out.write_text(report(rows, args.offline), encoding="utf-8")

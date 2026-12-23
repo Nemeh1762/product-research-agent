@@ -46,6 +46,7 @@ class GeminiLLM:
     ):
         if not api_key or not model:
             raise LLMError("LLM_API_KEY and LLM_MODEL must be set in .env")
+        self.api_key = api_key
         self.model = model
         self.wait = wait
         self.client = httpx.Client(
@@ -74,7 +75,7 @@ class GeminiLLM:
             status = e.response.status_code
             if status == 429:
                 raise LLMError("LLM quota reached (HTTP 429), try again later") from e
-            raise LLMError(f"The LLM returned HTTP {status}") from e
+            raise LLMError(f"The LLM returned HTTP {status}{self._detail(e.response)}") from e
         except httpx.RequestError as e:
             raise LLMError("Could not connect to the LLM") from e
         except ValueError as e:  # the body was not JSON
@@ -84,6 +85,14 @@ class GeminiLLM:
         response = self.client.post(GEMINI_URL.format(model=self.model), json=body)
         response.raise_for_status()
         return response.json()
+
+    def _detail(self, response: httpx.Response) -> str:
+        """Google's own explanation, such as ": API key not valid", or nothing."""
+        try:
+            message = response.json()["error"]["message"]
+        except (ValueError, KeyError, TypeError):
+            return ""
+        return ": " + str(message).replace(self.api_key, "***")[:200]  # hide the key, then shorten
 
     def _read(self, data: dict) -> LLMReply:
         candidates = data.get("candidates") or []
