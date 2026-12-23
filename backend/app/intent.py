@@ -12,7 +12,7 @@ from app.llm import LLM
 from app.schemas import SearchRequest
 
 # Saved with every search. Change it whenever SYSTEM_PROMPT changes.
-PROMPT_VERSION = "intent-v1"
+PROMPT_VERSION = "intent-v2"
 
 MAX_ATTEMPTS = 2  # the first answer + one repair
 
@@ -30,8 +30,10 @@ Rules:
 - currency: USD, JOD, SAR, AED or EUR. دولار is USD, دينار is JOD, ريال is SAR,
   درهم is AED, يورو is EUR. If there is a budget but its currency is missing or not
   in the list, use null and add an ambiguity.
-- specs: English names with the unit, such as ram_gb, storage_gb, screen_in, weight_kg,
-  battery_h, refresh_hz. For numbers add _min (at least) or _max (at most): "16 GB RAM"
+- specs: English names with the unit. Use these when they fit: ram_gb, storage_gb (1 TB is
+  1024), screen_in, weight_kg, battery_h, battery_mah, camera_mp, refresh_hz, resolution
+  (like "2560x1440"), panel (IPS, VA or OLED), type (over-ear or in-ear), anc (noise
+  cancelling), wireless, stylus, cellular. For numbers add _min (at least) or _max (at most): "16 GB RAM"
   is {"ram_gb_min": 16}. Yes/no features are true or false: {"anc": true}.
 - language: "ar" if the user wrote in Arabic, otherwise "en".
 - ambiguities: short English notes about anything unclear. Empty list if all is clear.
