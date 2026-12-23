@@ -3,52 +3,45 @@
 import { useState } from "react";
 import type { SearchSummary } from "@/lib/api";
 import { moment, type Strings } from "@/lib/strings";
-import { Panel } from "./ui";
+import { Status } from "./ui";
 
-export function HistoryPanel({ history, currentId, onOpen, t }: {
+export function HistoryPanel({ history, onOpen, t }: {
   history: SearchSummary[];
-  currentId: number | undefined;
   onOpen: (id: number) => void;
   t: Strings;
 }) {
   const [filter, setFilter] = useState("");
   const shown = history.filter((h) => h.query.toLowerCase().includes(filter.trim().toLowerCase()));
 
+  if (history.length === 0) return <p className="text-lg text-muted">{t.historyEmpty}</p>;
   return (
-    <Panel title={t.history}>
-      {history.length === 0 ? (
-        <p className="text-sm text-muted">{t.historyEmpty}</p>
-      ) : (
-        <>
-          <input
-            dir="auto"
-            value={filter}
-            onChange={(e) => setFilter(e.target.value)}
-            placeholder={t.historyFilter}
-            aria-label={t.historyFilter}
-            className="mb-2 w-full rounded border border-line bg-surface px-3 py-1.5 text-sm"
-          />
-          {shown.length === 0 && <p className="text-sm text-muted">{t.historyNoMatch}</p>}
-          <ul className="max-h-[60vh] space-y-1 overflow-y-auto">
-            {shown.map((h) => (
-              <li key={h.search_id}>
-                <button
-                  type="button"
-                  onClick={() => onOpen(h.search_id)}
-                  aria-current={h.search_id === currentId}
-                  className="w-full rounded px-2 py-2 text-start hover:bg-page aria-[current=true]:bg-accent-soft"
-                >
-                  <span dir="auto" className="line-clamp-2 text-sm">{h.query}</span>
-                  <span className="mt-0.5 block text-xs text-muted">
-                    <bdi>{moment(h.created_at)}</bdi>,{" "}
-                    {h.status === "done" ? `${h.result_count} ${t.results}` : t.status[h.status]}
-                  </span>
-                </button>
-              </li>
-            ))}
-          </ul>
-        </>
-      )}
-    </Panel>
+    <>
+      <input
+        dir={filter ? "auto" : undefined}
+        value={filter}
+        onChange={(e) => setFilter(e.target.value)}
+        placeholder={t.historyFilter}
+        aria-label={t.historyFilter}
+        className="field mb-6 w-full max-w-md"
+      />
+      {shown.length === 0 && <p className="text-lg text-muted">{t.historyNoMatch}</p>}
+      <ul className="border-t-2 border-ink">
+        {shown.map((h) => (
+          <li key={h.search_id} className="grid gap-x-8 border-b border-line pt-4 pb-3 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_9rem]">
+            <button type="button" onClick={() => onOpen(h.search_id)} className="link text-start text-lg">
+              <bdi>{h.query}</bdi>
+            </button>
+            <span>
+              {h.status !== "done" ? (
+                <Status tone={h.status === "failed" ? "bad" : "warn"}>{t.status[h.status]}</Status>
+              ) : (
+                <bdi>{h.headline ?? t.noResults}</bdi>
+              )}
+            </span>
+            <span className="text-muted"><bdi>{moment(h.created_at)}</bdi></span>
+          </li>
+        ))}
+      </ul>
+    </>
   );
 }

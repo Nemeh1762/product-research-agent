@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
-import { IBM_Plex_Sans_Arabic } from "next/font/google";
+import { Vazirmatn } from "next/font/google";
 import "./globals.css";
 
-// One font for both languages, so Arabic and English look like the same page.
-const plex = IBM_Plex_Sans_Arabic({
-  variable: "--font-plex",
+// One font that has both Arabic and Latin letters.
+const vazirmatn = Vazirmatn({
+  variable: "--font-vazirmatn",
   subsets: ["arabic", "latin"],
-  weight: ["400", "500", "600"],
 });
 
 export const metadata: Metadata = {
@@ -16,7 +15,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${plex.variable} antialiased`}>
+    <html lang="en" className={`${vazirmatn.variable} antialiased`}>
       <body className="font-sans">{children}</body>
     </html>
   );

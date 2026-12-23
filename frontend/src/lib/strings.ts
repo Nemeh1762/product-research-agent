@@ -4,22 +4,24 @@
 export type Lang = "ar" | "en";
 
 const en = {
-  title: "Product research agent",
-  otherLang: "العربية",
-  placeholder: "What are you looking for? e.g. laptop for study, 16 GB RAM, under 1000 dollars",
+  title: "Product research",
   search: "Search",
+  ask: "What are you looking for?",
+  otherLang: "العربية",
+  placeholder: "e.g. laptop for study, 16 GB RAM, under 1000 dollars",
   searching: "Searching…",
   searchingHint: "The agent is planning, searching both sources and comparing. Usually a few seconds.",
   examples: "Try one of these",
-  history: "Search history",
+  history: "History",
   historyFilter: "Filter history",
   historyEmpty: "No searches yet.",
   historyNoMatch: "No search matches.",
-  results: "results",
+  noResults: "No results",
   understood: "What the agent understood",
   anyCategory: "Category",
   budget: "Budget",
   noBudget: "not given",
+  keywords: "Keywords",
   noCurrency: "currency not given",
   recommendation: "Recommendation",
   before: "Check before buying",
@@ -75,22 +77,24 @@ const en = {
 
 // \u2066 and \u2069 around a date keep it left to right inside Arabic text.
 const ar: typeof en = {
-  title: "وكيل البحث عن المنتجات",
+  title: "باحث المنتجات",
+  search: "بحث",
+  ask: "عن ماذا تبحث؟",
   otherLang: "English",
-  placeholder: "عن ماذا تبحث؟ مثال: لابتوب للدراسة، رام 16 جيجا، تحت 1000 دولار",
-  search: "ابحث",
+  placeholder: "مثال: لابتوب للدراسة، رام 16 جيجا، تحت 1000 دولار",
   searching: "جارٍ البحث…",
   searchingHint: "الوكيل يخطط ويبحث في المصدرين ويقارن. عادةً بضع ثوانٍ.",
   examples: "جرّب أحد هذه الطلبات",
-  history: "سجل البحث",
+  history: "السجل",
   historyFilter: "تصفية السجل",
   historyEmpty: "لا توجد عمليات بحث بعد.",
   historyNoMatch: "لا يوجد بحث مطابق.",
-  results: "نتائج",
+  noResults: "لا توجد نتائج",
   understood: "ما فهمه الوكيل",
   anyCategory: "الفئة",
   budget: "الميزانية",
   noBudget: "غير محددة",
+  keywords: "كلمات البحث",
   noCurrency: "العملة غير محددة",
   recommendation: "التوصية",
   before: "تأكد قبل الشراء",
@@ -168,12 +172,29 @@ export function moment(iso: string) {
   return new Date(iso).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
 }
 
-/** "ram_gb_min": 16 -> "ram gb ≥ 16" */
-export function specLabel(name: string, value: SpecLike) {
-  if (name.endsWith("_min")) return `${name.slice(0, -4).replaceAll("_", " ")} ≥ ${value}`;
-  if (name.endsWith("_max")) return `${name.slice(0, -4).replaceAll("_", " ")} ≤ ${value}`;
-  if (value === true) return name.replaceAll("_", " ");
-  if (value === false) return `no ${name.replaceAll("_", " ")}`;
-  return `${name.replaceAll("_", " ")}: ${value}`;
+const UNITS: Record<string, string> = {
+  gb: "GB", in: "inch", kg: "kg", h: "hours", hz: "Hz", mah: "mAh", mp: "MP",
+};
+
+/** "screen_in" -> ["screen", "inch"]. A name without a known unit gives an empty unit. */
+function splitUnit(name: string) {
+  const words = name.split("_");
+  const unit = UNITS[words[words.length - 1]] ?? "";
+  if (unit) words.pop();
+  const label = words.map((w) => (["ram", "anc", "cpu", "gpu"].includes(w) ? w.toUpperCase() : w)).join(" ");
+  return [label, unit];
 }
-type SpecLike = string | number | boolean;
+
+/** "ram_gb" -> "RAM" */
+export function specName(name: string) {
+  return splitUnit(name)[0];
+}
+
+/** "ram_gb_min": 16 -> "RAM ≥ 16 GB" */
+export function specLabel(name: string, value: string | number | boolean) {
+  const [label, unit] = splitUnit(name.replace(/_(min|max)$/, ""));
+  if (value === true) return label;
+  if (value === false) return `no ${label}`;
+  const sign = name.endsWith("_min") ? " ≥" : name.endsWith("_max") ? " ≤" : ":";
+  return `${label}${sign} ${value} ${unit}`.trim();
+}

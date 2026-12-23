@@ -1,6 +1,5 @@
 import type { Recommendation } from "@/lib/api";
 import type { Strings } from "@/lib/strings";
-import { Panel } from "./ui";
 
 export function RecommendationPanel({ recommendation, language, t, onCite }: {
   recommendation: Recommendation;
@@ -13,10 +12,11 @@ export function RecommendationPanel({ recommendation, language, t, onCite }: {
   const dir = language === "ar" ? "rtl" : "ltr";
 
   return (
-    <Panel title={t.recommendation}>
-      <p dir={dir} className="text-xl font-semibold text-accent">{recommendation.headline}</p>
+    <section className="bg-pick px-5 py-6 sm:px-8">
+      <h2 className="font-semibold">{t.recommendation}</h2>
+      <p dir={dir} className="mt-1 text-3xl leading-snug font-bold">{recommendation.headline}</p>
 
-      <ul dir={dir} className="mt-3 space-y-2">
+      <ul dir={dir} className="mt-4 space-y-2 text-lg">
         {recommendation.claims.map((claim, i) => (
           <li key={i} className="max-w-[70ch] leading-relaxed">
             {claim.text}{" "}
@@ -25,7 +25,7 @@ export function RecommendationPanel({ recommendation, language, t, onCite }: {
                 key={rank}
                 type="button"
                 onClick={() => onCite(rank)}
-                className="mx-0.5 rounded bg-accent-soft px-1.5 text-sm font-medium text-accent hover:underline"
+                className="link mx-1 font-semibold"
               >
                 [{rank}]
               </button>
@@ -35,16 +35,16 @@ export function RecommendationPanel({ recommendation, language, t, onCite }: {
       </ul>
 
       {recommendation.cautions.length > 0 && (
-        <div dir={dir} className="mt-4 rounded bg-warn-soft p-3 text-sm text-warn">
+        <div dir={dir} className="mt-5">
           <p dir="auto" className="font-semibold">{t.before}</p>
           <ul className="mt-1 list-disc space-y-0.5 ps-5">
             {recommendation.cautions.map((caution) => <li key={caution}>{caution}</li>)}
           </ul>
         </div>
       )}
-      <p className="mt-3 text-sm text-muted">
+      <p className="mt-5">
         {recommendation.written_by === "llm" ? t.byLlm : t.byTemplate}
       </p>
-    </Panel>
+    </section>
   );
 }

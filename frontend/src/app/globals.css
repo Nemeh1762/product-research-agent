@@ -1,69 +1,72 @@
 @import "tailwindcss";
 
-/* The colours, once for light and once for dark. Tailwind classes such as bg-surface and
-   text-muted come from these names. */
+/* Colors are named by their job. To change the look, change them here. */
 :root {
-  --page: #f3f5f4;
-  --surface: #ffffff;
-  --ink: #17211d;
-  --muted: #5b6963;
-  --line: #d9e0dc;
-  --accent: #0b6b50;
-  --accent-soft: #e2f1eb;
-  --on-accent: #ffffff;
-  --warn: #8a4b00;
-  --warn-soft: #fdf0dc;
-  --bad: #a92a22;
-  --bad-soft: #fce8e6;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --page: #101614;
-    --surface: #18211e;
-    --ink: #e8eeeb;
-    --muted: #9dada6;
-    --line: #2c3834;
-    --accent: #5cc9a4;
-    --accent-soft: #17362c;
-    --on-accent: #08201a;
-    --warn: #f0b765;
-    --warn-soft: #3a2a12;
-    --bad: #f59a92;
-    --bad-soft: #3f1d1a;
-  }
+  color-scheme: light;
+  --frame: #0c4a41; /* the side menu */
+  --frame-ink: #cfe3dc;
+  --panel: #ffffff;
+  --page: #eef2f0;
+  --line: #d3dbd7;
+  --ink: #14211e;
+  --muted: #51615c;
+  --accent: #0c6152;
+  --accent-soft: #dcebe5;
+  --pick: #ffeeb0; /* the recommendation */
+  --mark: #ffd23f;
+  --warn: #875000;
+  --bad: #c0261f;
+  --bad-soft: #fde4e1;
 }
 
 @theme inline {
+  --color-frame: var(--frame);
+  --color-frame-ink: var(--frame-ink);
+  --color-panel: var(--panel);
   --color-page: var(--page);
-  --color-surface: var(--surface);
+  --color-line: var(--line);
   --color-ink: var(--ink);
   --color-muted: var(--muted);
-  --color-line: var(--line);
   --color-accent: var(--accent);
   --color-accent-soft: var(--accent-soft);
-  --color-on-accent: var(--on-accent);
+  --color-pick: var(--pick);
+  --color-mark: var(--mark);
   --color-warn: var(--warn);
-  --color-warn-soft: var(--warn-soft);
   --color-bad: var(--bad);
   --color-bad-soft: var(--bad-soft);
-  --font-sans: var(--font-plex), sans-serif;
+  --font-sans: var(--font-vazirmatn), sans-serif;
 }
 
-:root {
-  color-scheme: light dark;
+@layer base {
+  /* Every size in the app grows or shrinks with this one number. */
+  html {
+    font-size: 112.5%;
+  }
+  body {
+    background: var(--panel);
+    color: var(--ink);
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  .on-frame :focus-visible {
+    outline-color: var(--mark);
+  }
 }
 
-body {
-  background: var(--page);
-  color: var(--ink);
-}
-
-button {
-  cursor: pointer;
-}
-
-:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
+@layer components {
+  /* The letters of this font sit high in their line, so buttons and fields get more space on top. */
+  .field {
+    @apply rounded border border-muted/60 bg-panel px-3 pt-2.5 pb-1.5 text-base placeholder:text-muted;
+  }
+  .button {
+    @apply cursor-pointer rounded border border-muted/60 bg-panel px-4 pt-2.5 pb-1.5 text-base font-medium hover:border-accent hover:text-accent disabled:pointer-events-none disabled:opacity-50;
+  }
+  .button-main {
+    @apply cursor-pointer rounded border border-accent bg-accent px-8 pt-3 pb-2 text-lg font-semibold text-white hover:opacity-90 disabled:pointer-events-none disabled:opacity-60;
+  }
+  .link {
+    @apply cursor-pointer text-accent underline underline-offset-4 hover:text-ink;
+  }
 }
