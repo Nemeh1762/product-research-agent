@@ -1,26 +1,69 @@
 @import "tailwindcss";
 
+/* The colours, once for light and once for dark. Tailwind classes such as bg-surface and
+   text-muted come from these names. */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --page: #f3f5f4;
+  --surface: #ffffff;
+  --ink: #17211d;
+  --muted: #5b6963;
+  --line: #d9e0dc;
+  --accent: #0b6b50;
+  --accent-soft: #e2f1eb;
+  --on-accent: #ffffff;
+  --warn: #8a4b00;
+  --warn-soft: #fdf0dc;
+  --bad: #a92a22;
+  --bad-soft: #fce8e6;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --page: #101614;
+    --surface: #18211e;
+    --ink: #e8eeeb;
+    --muted: #9dada6;
+    --line: #2c3834;
+    --accent: #5cc9a4;
+    --accent-soft: #17362c;
+    --on-accent: #08201a;
+    --warn: #f0b765;
+    --warn-soft: #3a2a12;
+    --bad: #f59a92;
+    --bad-soft: #3f1d1a;
   }
 }
 
+@theme inline {
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-on-accent: var(--on-accent);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-bad: var(--bad);
+  --color-bad-soft: var(--bad-soft);
+  --font-sans: var(--font-plex), sans-serif;
+}
+
+:root {
+  color-scheme: light dark;
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--page);
+  color: var(--ink);
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }

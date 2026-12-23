@@ -82,6 +82,7 @@ class ExcludedProduct(BaseModel):
 class Comparison(BaseModel):
     currency: str                              # every price_converted is in this
     rates_date: str
+    weights: dict[str, float]                  # how much each score part counts
     products: list[ComparedProduct]            # best first
     excluded: list[ExcludedProduct]
     warnings: list[str]
