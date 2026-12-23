@@ -60,7 +60,7 @@ export function ComparisonPanel({ comparison, winnerRank, openRank, setOpenRank,
           <SmallButton onClick={() => setFilters(NO_FILTERS)}>{t.clear}</SmallButton>
         </div>
       ) : (
-        <div className="overflow-x-auto">
+        <div className="relative overflow-x-auto">
           <table className="w-full min-w-[44rem] text-start">
             <thead className="text-sm text-muted">
               <tr className="border-b border-line [&>th]:px-2 [&>th]:py-2 [&>th]:text-start [&>th]:font-medium">

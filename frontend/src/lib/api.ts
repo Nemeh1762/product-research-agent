@@ -62,6 +62,7 @@ export type SearchRequest = {
   budget_max: number | null;
   currency: string | null;
   specs: Record<string, SpecValue>;
+  language: "ar" | "en";
 };
 
 export type SearchStatus = "done" | "failed" | "needs_clarification";

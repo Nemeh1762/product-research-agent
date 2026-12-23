@@ -73,6 +73,7 @@ const en = {
   accessKeySave: "Unlock",
 };
 
+// \u2066 and \u2069 around a date keep it left to right inside Arabic text.
 const ar: typeof en = {
   title: "وكيل البحث عن المنتجات",
   otherLang: "English",
@@ -126,7 +127,7 @@ const ar: typeof en = {
   original: "السعر الأصلي",
   openSource: "افتح صفحة المصدر",
   excluded: "خارج الميزانية",
-  rates: (date: string) => `تم التحويل بأسعار صرف ثابتة بتاريخ ${date}.`,
+  rates: (date: string) => `تم التحويل بأسعار صرف ثابتة بتاريخ \u2066${date}\u2069.`,
   trace: "ماذا فعل الوكيل",
   steps: "خطوات",
   usage: "استخدام النموذج",

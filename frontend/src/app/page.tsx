@@ -127,16 +127,16 @@ export default function Dashboard() {
         )}
       </form>
 
-      <div className="grid items-start gap-5 lg:grid-cols-[17rem_minmax(0,1fr)]">
+      <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:grid-cols-[17rem_minmax(0,1fr)]">
         <aside className="order-last lg:order-first">
           <HistoryPanel history={history} currentId={result?.search_id} t={t}
             onOpen={(id) => show(() => getSearch(id))} />
         </aside>
 
-        <main className="grid gap-5" aria-busy={busy}>
+        <main className="grid grid-cols-[minmax(0,1fr)] gap-5" aria-busy={busy}>
           {busy && <p role="status" className="text-muted">{t.searchingHint}</p>}
           {result && (
-            <div className={`grid gap-5 ${busy ? "opacity-50" : ""}`}>
+            <div className={`grid grid-cols-[minmax(0,1fr)] gap-5 ${busy ? "opacity-50" : ""}`}>
               <ResultView
                 key={result.search_id} // a new search starts with fresh filters
                 result={result} t={t} openRank={openRank} setOpenRank={setOpenRank}
@@ -174,7 +174,9 @@ function ResultView({ result, t, openRank, setOpenRank, goToProduct, onError }: 
       {result.status === "done" && comparison?.products.length === 0 && <Message tone="warn">{t.noMatch}</Message>}
 
       {request && request.category !== "unknown" && <Understood request={request} t={t} />}
-      {recommendation && <RecommendationPanel recommendation={recommendation} t={t} onCite={goToProduct} />}
+      {recommendation && (
+        <RecommendationPanel recommendation={recommendation} language={request?.language ?? "en"} t={t} onCite={goToProduct} />
+      )}
       {warnings.length > 0 && (
         <Panel title={t.warnings}>
           <ul className="list-disc space-y-1 ps-5 text-sm">
