@@ -11,6 +11,7 @@ How each number is measured is explained at the top of `backend/scripts/evaluate
 | Retrieval recall | 100% |
 | Recommendation relevant | 100% |
 | Explanations written by the LLM | 9 of 10 |
+| Explanation quality, rated by a person | 4.7 of 5 (9 explanations) |
 | Average time | 17.9 s |
 | Average tokens | 1927 |
 | Estimated cost of all queries, on the paid tier | $0.0138 |
@@ -41,7 +42,7 @@ How each number is measured is explained at the top of `backend/scripts/evaluate
 - Lumio WorkPad 15 يأتي بشاشة أكبر مقاس 15.6 بوصة مقارنة بـ Zentek AirBook 14 الذي يحتوي على شاشة مقاس 14 بوصة.
 - Caution: لم يؤكدها المصدر: study.
 - Caution: هذه بيانات تجريبية وليست عرضاً من متجر حقيقي.
-- Explanation quality, 1 to 5, rated by a person: ___
+- Explanation quality, 1 to 5, rated by a person: 5
 
 **2. Gaming laptop with at least 32 GB RAM and 1 TB storage, up to 1400 USD**
 
@@ -50,7 +51,7 @@ How each number is measured is explained at the top of `backend/scripts/evaluate
 - Caution: Other stores list a different price for this product.
 - Caution: Not confirmed by the source: gaming.
 - Caution: This is sample data, not a real shop offer.
-- Explanation quality, 1 to 5, rated by a person: ___
+- Explanation quality, 1 to 5, rated by a person: 5
 
 **3. Wireless over-ear headphones with noise cancelling, under 150 JOD** (The only match is out of stock. It must say so.)
 
@@ -59,7 +60,7 @@ How each number is measured is explained at the top of `backend/scripts/evaluate
 - Caution: The price is old. Check it before buying.
 - Caution: It is out of stock.
 - Caution: This is sample data, not a real shop offer.
-- Explanation quality, 1 to 5, rated by a person: ___
+- Explanation quality, 1 to 5, rated by a person: 5
 
 **4. سماعات لاسلكية مع عزل ضوضاء بأقل من 800 ريال**
 
@@ -68,14 +69,14 @@ How each number is measured is explained at the top of `backend/scripts/evaluate
 - Caution: متاجر أخرى تعرض سعراً مختلفاً لنفس المنتج.
 - Caution: المصدر لا يذكر إن كان المنتج متوفراً.
 - Caution: هذه بيانات تجريبية وليست عرضاً من متجر حقيقي.
-- Explanation quality, 1 to 5, rated by a person: ___
+- Explanation quality, 1 to 5, rated by a person: 4. It does not give the price of the product it compares with.
 
 **5. شاشة 27 بوصة بميزانية أقصاها 1500 ريال سعودي** (Another 27 inch monitor is just over the budget.)
 
 - Vista View 27 QHD يناسب طلبك لأنه يتمتع بشاشة حجمها 27 بوصة.
 - Caution: متاجر أخرى تعرض سعراً مختلفاً لنفس المنتج.
 - Caution: هذه بيانات تجريبية وليست عرضاً من متجر حقيقي.
-- Explanation quality, 1 to 5, rated by a person: ___
+- Explanation quality, 1 to 5, rated by a person: 4
 
 **6. Monitor with a refresh rate of at least 144 Hz, max 500 dollars**
 
@@ -83,7 +84,7 @@ How each number is measured is explained at the top of `backend/scripts/evaluate
 - Vista View 27 QHD costs 285.06 USD, while Orion Arena 27 is priced at 415.36 USD.
 - Caution: Other stores list a different price for this product.
 - Caution: This is sample data, not a real shop offer.
-- Explanation quality, 1 to 5, rated by a person: ___
+- Explanation quality, 1 to 5, rated by a person: 5
 
 **7. موبايل بطاريته 5000 ملي أمبير أو أكثر وميزانيتي لحد 300 دينار**
 
@@ -91,7 +92,7 @@ How each number is measured is explained at the top of `backend/scripts/evaluate
 - يأتي Lumio Lumi A5 بذاكرة وصول عشوائي حجمها 6 جيجابايت وسعة تخزين 128 جيجابايت، بينما يقدم Lumio Lumi A7 ذاكرة وصول عشوائي حجمها 8 جيجابايت وسعة تخزين 256 جيجابايت.
 - Caution: متاجر أخرى تعرض سعراً مختلفاً لنفس المنتج.
 - Caution: هذه بيانات تجريبية وليست عرضاً من متجر حقيقي.
-- Explanation quality, 1 to 5, rated by a person: ___
+- Explanation quality, 1 to 5, rated by a person: 5
 
 **8. Phone with at least 12 GB RAM, between 500 and 800 USD**
 
@@ -99,7 +100,7 @@ How each number is measured is explained at the top of `backend/scripts/evaluate
 - Compared to Orion Pulse X, Samsung Galaxy S10 has an unconfirmed ram gb.
 - Caution: Other stores list a different price for this product.
 - Caution: This is sample data, not a real shop offer.
-- Explanation quality, 1 to 5, rated by a person: ___
+- Explanation quality, 1 to 5, rated by a person: 5
 
 **9. Tablet that supports a stylus, under 2500 AED**
 
@@ -116,7 +117,7 @@ How each number is measured is explained at the top of `backend/scripts/evaluate
 - Caution: هذه بيانات تجريبية وليست عرضاً من متجر حقيقي.
 - Warning: Currency is missing for the budget
 - Warning: No currency was given, so the budget was assumed to be in USD.
-- Explanation quality, 1 to 5, rated by a person: ___
+- Explanation quality, 1 to 5, rated by a person: 4. It should not assume the currency by itself.
 
 **11. Laptop with at least 64 GB RAM under 300 USD** (No match. It must not recommend anything.)
 

@@ -27,6 +27,8 @@ estimate under the trace. In the live evaluation (`docs/evaluation-live.md`) a q
 
 - Gemini understood all 12 requests correctly. An earlier run read "inch" as a search word, which `intent-v3` fixed.
 - 9 of 10 explanations passed our checks. For the other one the user saw the plain template instead.
+- A person rated the 9 explanations 4.7 of 5 on average. One remark is about our design: when the budget
+  has no currency, we assume US dollars and warn, but asking the user first may be better.
 - Some explanations contained names from our data, such as `ram_gb`. Our code now replaces them with
   words. This was added after the run, so the report still shows them.
 
