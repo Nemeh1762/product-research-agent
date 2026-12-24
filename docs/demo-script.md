@@ -1,6 +1,6 @@
 # Demo script (about 4 minutes)
 
-Before recording: start both servers, and run one search to check the key works. Leave about 30
+Before recording: run `uv run python -m scripts.demo_searches` in `backend` to fill the history, then start both servers. Leave about 30
 seconds between searches because of the free tier's limit.
 
 | Time | Do | Say |

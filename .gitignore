@@ -10,6 +10,7 @@ __pycache__/
 
 # database files
 *.db
+backend/data/demo_searches.json
 
 # node / next
 node_modules/

@@ -52,6 +52,7 @@ cd backend
 uv run pytest                                  # no network, no key
 uv run python -m scripts.evaluate --offline    # 12 labelled queries, without AI
 uv run python -m scripts.evaluate              # the same queries with Gemini and DummyJSON, about 7 minutes
+uv run python -m scripts.demo_searches         # fills the history before a demo, about 5 minutes
 ```
 
 The live run needs `LLM_API_KEY` and writes `docs/evaluation-live.md`.
