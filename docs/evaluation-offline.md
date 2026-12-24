@@ -1,6 +1,6 @@
 # Evaluation (offline run)
 
-2026-12-23, 12 queries (6 Arabic, 6 English), prompts `intent-v2/agent-v2/explain-v1`.
+2026-12-24, 12 queries (6 Arabic, 6 English), prompts `intent-v3/agent-v2/explain-v2`.
 How each number is measured is explained at the top of `backend/scripts/evaluate.py`.
 
 **No AI model was used in this run.** The labelled request was given to the agent directly, and only the seed catalog was searched. It tests filtering, budget, ranking and the choice of the winner. It does not test how well Gemini understands or explains.

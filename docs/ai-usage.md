@@ -7,9 +7,9 @@
 
 | Call | How many | Prompt version |
 | --- | --- | --- |
-| Understand the request | 1, or 2 with a repair | `intent-v2` |
+| Understand the request | 1, or 2 with a repair | `intent-v3` |
 | Choose the next tool | usually 4, at most 6 | `agent-v2` |
-| Explain the recommendation | 1, or 2 with a repair. None when nothing matched | `explain-v1` |
+| Explain the recommendation | 1, or 2 with a repair. None when nothing matched | `explain-v2` |
 
 A usual search is 6 calls. The code allows at most 10, before network retries. The free tier limits
 calls per minute, so several searches in a row can reach the limit (HTTP 429). The answer then says so.

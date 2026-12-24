@@ -74,6 +74,7 @@ def measure(case: dict, result: SearchResponse) -> dict:
         "status": result.status,
         "status_ok": result.status == case.get("status", "done"),
         "wrong_fields": wrong_fields(case["expected"], result.request),
+        "understood": result.request.model_dump_json(exclude_defaults=True) if result.request else "nothing",
         # With nothing to find, returning nothing is a perfect score.
         "precision": hits / len(returned) if returned else float(not relevant),
         "recall": hits / len(relevant) if relevant else 1.0,
@@ -165,12 +166,14 @@ def report(rows: list[dict], offline: bool) -> str:
     for r in rows:
         lines.append(f"**{r['id']}. {r['query']}**" + (f" ({r['note']})" if r["note"] else ""))
         lines.append("")
+        if r["wrong_fields"] and not offline:
+            lines.append(f"- Gemini understood: `{r['understood']}`")
         lines += [f"- {text}" for text in [
             *r["claims"],
             *(f"Caution: {c}" for c in r["cautions"]),
             *(f"Warning: {w}" for w in r["warnings"]),
         ]] or ["- nothing"]
-        if not offline:
+        if r["written_by"] == "llm":
             lines.append("- Explanation quality, 1 to 5, rated by a person: ___")
         lines.append("")
     return "\n".join(lines)

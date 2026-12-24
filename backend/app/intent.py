@@ -12,7 +12,7 @@ from app.llm import LLM
 from app.schemas import SearchRequest
 
 # Saved with every search. Change it whenever SYSTEM_PROMPT changes.
-PROMPT_VERSION = "intent-v2"
+PROMPT_VERSION = "intent-v3"
 
 MAX_ATTEMPTS = 2  # the first answer + one repair
 
@@ -23,7 +23,8 @@ Extract only what the user said. Never invent a budget, currency or spec.
 Rules:
 - category: one lowercase English word. Use laptop, phone, headphones, monitor or
   tablet when one of them fits. If the text is not a shopping request, use "unknown".
-- keywords: other useful search words in English, e.g. "gaming" or a brand name.
+- keywords: other useful search words, always in English, e.g. "gaming" or a brand name.
+  Never a unit such as "inch", and nothing that is already in the category or specs.
 - budget_min / budget_max: plain numbers. Convert Arabic numerals (١٢٠٠ is 1200).
   "under 1000" means budget_max 1000. For "around 1000" also use budget_max 1000,
   and add an ambiguity.
@@ -34,7 +35,7 @@ Rules:
   1024), screen_in, weight_kg, battery_h, battery_mah, camera_mp, refresh_hz, resolution
   (like "2560x1440"), panel (IPS, VA or OLED), type (over-ear or in-ear), anc (noise
   cancelling), wireless, stylus, cellular. For numbers add _min (at least) or _max (at most): "16 GB RAM"
-  is {"ram_gb_min": 16}. Yes/no features are true or false: {"anc": true}.
+  is {"ram_gb_min": 16}. An exact size has no ending: "27 inch" is {"screen_in": 27}. Yes/no features are true or false: {"anc": true}.
 - language: "ar" if the user wrote in Arabic, otherwise "en".
 - ambiguities: short English notes about anything unclear. Empty list if all is clear.
 """

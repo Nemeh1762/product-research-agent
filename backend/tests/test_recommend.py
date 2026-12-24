@@ -63,6 +63,11 @@ def test_arabic_digits_are_understood():
     assert result.recommendation.headline.startswith("الأنسب")
 
 
+def test_whole_numbers_are_shown_without_a_decimal_point():
+    _, llm = run(["{1} fits."])
+    assert '"budget_max": 1200,' in llm.prompts[0] and "1200.0" not in llm.prompts[0]
+
+
 # --- Rejected answers ---
 
 
