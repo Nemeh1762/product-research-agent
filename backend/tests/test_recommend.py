@@ -68,6 +68,11 @@ def test_whole_numbers_are_shown_without_a_decimal_point():
     assert '"budget_max": 1200,' in llm.prompts[0] and "1200.0" not in llm.prompts[0]
 
 
+def test_spec_names_from_our_data_are_shown_as_words():
+    result, _ = run(["{1} has a ram_gb of 16."])
+    assert "has a RAM of 16." in result.recommendation.claims[0].text
+
+
 # --- Rejected answers ---
 
 

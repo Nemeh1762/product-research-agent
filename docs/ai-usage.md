@@ -20,7 +20,15 @@ We pay nothing. Every search saves its tokens and what they would cost on the pa
 1 million input tokens and $2.50 per 1 million output tokens
 ([Google's page](https://ai.google.dev/gemini-api/docs/generate-content/whats-new-gemini-3.6), read in
 December 2026). The prices are in `LLM_PRICES` in `backend/app/config.py`. The dashboard shows the
-estimate under the trace. Measured averages are in `docs/evaluation-live.md` after the live evaluation.
+estimate under the trace. In the live evaluation (`docs/evaluation-live.md`) a query took
+1,927 tokens and 17.9 seconds on average, and all 12 queries would have cost $0.0138.
+
+## What the live evaluation showed
+
+- Gemini understood all 12 requests correctly. An earlier run read "inch" as a search word, which `intent-v3` fixed.
+- 9 of 10 explanations passed our checks. For the other one the user saw the plain template instead.
+- Some explanations contained names from our data, such as `ram_gb`. Our code now replaces them with
+  words. This was added after the run, so the report still shows them.
 
 ## Privacy
 
@@ -28,4 +36,4 @@ Google may use free-tier data, so do not enter personal or customer data.
 
 ## AI tools used to build this project
 
-Claude Code wrote much of the code, tests and docs. Its commits have a `Co-Authored-By` line.
+Claude Code wrote most of the code, tests and docs. Its commits have a `Co-Authored-By` line.

@@ -136,7 +136,7 @@ def write_claims(shown, winner, comparison, request, llm, result) -> list[Claim]
         except ValidationError:
             result.problem = "The answer does not match the JSON format."
         if result.problem is None:
-            return [to_claim(text, shown) for text in texts]
+            return [to_claim(text, shown, request.language) for text in texts]
         user = REPAIR_PROMPT.format(prompt=prompt, answer=reply.text, problem=result.problem)
     return None
 
@@ -165,8 +165,23 @@ def tidy(number: float | None) -> float | int | None:
     return int(number) if number is not None and number == int(number) else number
 
 
-def to_claim(text: str, shown: dict[int, ComparedProduct]) -> Claim:
-    """Replace {1} with the real name, and keep the numbers as citations."""
+# The LLM sometimes copies a spec's name from our data, such as "ram_gb", into its text.
+SPEC_WORDS = {
+    "ram_gb": {"en": "RAM", "ar": "RAM"},
+    "storage_gb": {"en": "storage", "ar": "التخزين"},
+    "screen_in": {"en": "screen size", "ar": "حجم الشاشة"},
+    "refresh_hz": {"en": "refresh rate", "ar": "معدل التحديث"},
+    "battery_mah": {"en": "battery capacity", "ar": "سعة البطارية"},
+    "battery_h": {"en": "battery life", "ar": "عمر البطارية"},
+    "camera_mp": {"en": "camera resolution", "ar": "دقة الكاميرا"},
+    "weight_kg": {"en": "weight", "ar": "الوزن"},
+}
+
+
+def to_claim(text: str, shown: dict[int, ComparedProduct], language: str) -> Claim:
+    """Replace {1} with the real name and "ram_gb" with "RAM". Keep the numbers as citations."""
+    for spec, words in SPEC_WORDS.items():
+        text = re.sub(rf"(?<![a-z_]){spec}(?![a-z_])", words[language], text, flags=re.IGNORECASE)
     cites = list(dict.fromkeys(int(n) for n in PLACEHOLDER.findall(text)))
     return Claim(text=PLACEHOLDER.sub(lambda m: shown[int(m[1])].name, text), cites=cites)
 
