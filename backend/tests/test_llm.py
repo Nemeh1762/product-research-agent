@@ -75,6 +75,14 @@ def test_permanent_failure_is_not_retried(status):
     assert len(requests) == 1
 
 
+def test_the_reason_is_shown_without_the_key():
+    error = {"error": {"message": "API key secret-key is not valid"}}
+    llm, _ = make_llm(httpx.Response(400, json=error))
+    with pytest.raises(LLMError) as caught:
+        ask(llm)
+    assert "is not valid" in str(caught.value) and "secret-key" not in str(caught.value)
+
+
 @pytest.mark.parametrize(
     "data",
     [

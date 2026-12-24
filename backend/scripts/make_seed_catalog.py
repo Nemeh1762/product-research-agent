@@ -11,11 +11,9 @@ Run:  uv run python scripts/make_seed_catalog.py
 
 import json
 import random
-from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 random.seed(42)  # same output every run
-NOW = datetime(2026, 12, 10, tzinfo=timezone.utc)
 STORES = ["NovaMart", "SouqTech", "AmmanDigital"]
 CURRENCY_BY_STORE = {"NovaMart": "USD", "SouqTech": "SAR", "AmmanDigital": "JOD"}
 USD_RATE = {"USD": 1.0, "SAR": 3.75, "JOD": 0.709}
@@ -50,11 +48,11 @@ CATALOG = {
         ("Kestrel", "Sport Fit", 59, {"type": "in-ear", "anc": False, "battery_h": 9, "wireless": True}),
     ],
     "monitor": [
-        ("Vista", "View 24", 179, {"size_in": 24, "resolution": "1920x1080", "refresh_hz": 75, "panel": "IPS"}),
-        ("Vista", "View 27 QHD", 299, {"size_in": 27, "resolution": "2560x1440", "refresh_hz": 144, "panel": "IPS"}),
-        ("Vista", "View 32 4K", 499, {"size_in": 32, "resolution": "3840x2160", "refresh_hz": 60, "panel": "VA"}),
-        ("Orion", "Arena 27", 399, {"size_in": 27, "resolution": "2560x1440", "refresh_hz": 240, "panel": "OLED"}),
-        ("Lumio", "Office 24", 139, {"size_in": 24, "resolution": "1920x1080", "refresh_hz": 60, "panel": "IPS"}),
+        ("Vista", "View 24", 179, {"screen_in": 24, "resolution": "1920x1080", "refresh_hz": 75, "panel": "IPS"}),
+        ("Vista", "View 27 QHD", 299, {"screen_in": 27, "resolution": "2560x1440", "refresh_hz": 144, "panel": "IPS"}),
+        ("Vista", "View 32 4K", 499, {"screen_in": 32, "resolution": "3840x2160", "refresh_hz": 60, "panel": "VA"}),
+        ("Orion", "Arena 27", 399, {"screen_in": 27, "resolution": "2560x1440", "refresh_hz": 240, "panel": "OLED"}),
+        ("Lumio", "Office 24", 139, {"screen_in": 24, "resolution": "1920x1080", "refresh_hz": 60, "panel": "IPS"}),
     ],
     "tablet": [
         ("Zentek", "Slate 11", 599, {"storage_gb": 128, "screen_in": 11, "stylus": True, "cellular": False}),
@@ -87,7 +85,9 @@ def build() -> list[dict]:
                     "currency": cur,
                     "availability": random.choice(["in_stock", "in_stock", "in_stock", "out_of_stock"]),
                     "url": f"https://example.com/seed/{store.lower()}/{model_number.lower()}",
-                    "price_updated_at": (NOW - timedelta(days=age_days)).isoformat(),
+                    # An age, not a date: db.py turns it into a date when the app starts,
+                    # so the catalog always has both fresh and stale prices.
+                    "price_age_days": age_days,
                     "specs": specs,
                     "model_number": model_number,
                 }

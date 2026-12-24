@@ -8,7 +8,7 @@
     "currency": "JOD",
     "availability": "in_stock",
     "url": "https://example.com/seed/ammandigital/zen-airbook14",
-    "price_updated_at": "2026-12-08T00:00:00+00:00",
+    "price_age_days": 2,
     "specs": {
       "ram_gb": 16,
       "storage_gb": 512,
@@ -27,7 +27,7 @@
     "currency": "USD",
     "availability": "in_stock",
     "url": "https://example.com/seed/novamart/zen-airbook14",
-    "price_updated_at": "2026-11-28T00:00:00+00:00",
+    "price_age_days": 12,
     "specs": {
       "ram_gb": 16,
       "storage_gb": 512,
@@ -46,7 +46,7 @@
     "currency": "JOD",
     "availability": "in_stock",
     "url": "https://example.com/seed/ammandigital/zen-airbook16",
-    "price_updated_at": "2026-12-05T00:00:00+00:00",
+    "price_age_days": 5,
     "specs": {
       "ram_gb": 16,
       "storage_gb": 1024,
@@ -65,7 +65,7 @@
     "currency": "JOD",
     "availability": "in_stock",
     "url": "https://example.com/seed/ammandigital/ori-strikeg15",
-    "price_updated_at": "2026-12-10T00:00:00+00:00",
+    "price_age_days": 0,
     "specs": {
       "ram_gb": 32,
       "storage_gb": 1024,
@@ -85,7 +85,7 @@
     "currency": "SAR",
     "availability": "in_stock",
     "url": "https://example.com/seed/souqtech/ori-strikeg15",
-    "price_updated_at": "2026-12-05T00:00:00+00:00",
+    "price_age_days": 5,
     "specs": {
       "ram_gb": 32,
       "storage_gb": 1024,
@@ -105,7 +105,7 @@
     "currency": "JOD",
     "availability": "out_of_stock",
     "url": "https://example.com/seed/ammandigital/ori-strikeg17",
-    "price_updated_at": "2026-11-28T00:00:00+00:00",
+    "price_age_days": 12,
     "specs": {
       "ram_gb": 32,
       "storage_gb": 2048,
@@ -125,7 +125,7 @@
     "currency": "USD",
     "availability": "in_stock",
     "url": "https://example.com/seed/novamart/lum-workpad13",
-    "price_updated_at": "2026-11-10T00:00:00+00:00",
+    "price_age_days": 30,
     "specs": {
       "ram_gb": 8,
       "storage_gb": 256,
@@ -144,7 +144,7 @@
     "currency": "SAR",
     "availability": "out_of_stock",
     "url": "https://example.com/seed/souqtech/lum-workpad13",
-    "price_updated_at": "2026-12-09T00:00:00+00:00",
+    "price_age_days": 1,
     "specs": {
       "ram_gb": 8,
       "storage_gb": 256,
@@ -163,7 +163,7 @@
     "currency": "SAR",
     "availability": "in_stock",
     "url": "https://example.com/seed/souqtech/lum-workpad15",
-    "price_updated_at": "2026-12-09T00:00:00+00:00",
+    "price_age_days": 1,
     "specs": {
       "ram_gb": 16,
       "storage_gb": 512,
@@ -182,7 +182,7 @@
     "currency": "USD",
     "availability": "in_stock",
     "url": "https://example.com/seed/novamart/kes-student14",
-    "price_updated_at": "2026-12-08T00:00:00+00:00",
+    "price_age_days": 2,
     "specs": {
       "ram_gb": 8,
       "storage_gb": 256,
@@ -201,7 +201,7 @@
     "currency": "JOD",
     "availability": "in_stock",
     "url": "https://example.com/seed/ammandigital/kes-student14",
-    "price_updated_at": "2026-11-10T00:00:00+00:00",
+    "price_age_days": 30,
     "specs": {
       "ram_gb": 8,
       "storage_gb": 256,
@@ -220,7 +220,7 @@
     "currency": "JOD",
     "availability": "out_of_stock",
     "url": "https://example.com/seed/ammandigital/kes-creator16",
-    "price_updated_at": "2026-12-10T00:00:00+00:00",
+    "price_age_days": 0,
     "specs": {
       "ram_gb": 32,
       "storage_gb": 1024,
@@ -240,7 +240,7 @@
     "currency": "USD",
     "availability": null,
     "url": "https://example.com/seed/novamart/zen-zphone12",
-    "price_updated_at": "2026-12-05T00:00:00+00:00",
+    "price_age_days": 5,
     "specs": {
       "storage_gb": 256,
       "ram_gb": 8,
@@ -259,7 +259,7 @@
     "currency": "SAR",
     "availability": "in_stock",
     "url": "https://example.com/seed/souqtech/zen-zphone12",
-    "price_updated_at": "2026-11-28T00:00:00+00:00",
+    "price_age_days": 12,
     "specs": {
       "storage_gb": 256,
       "ram_gb": 8,
@@ -278,7 +278,7 @@
     "currency": "USD",
     "availability": "in_stock",
     "url": "https://example.com/seed/novamart/zen-zphone12pro",
-    "price_updated_at": "2026-11-10T00:00:00+00:00",
+    "price_age_days": 30,
     "specs": {
       "storage_gb": 512,
       "ram_gb": 12,
@@ -297,7 +297,7 @@
     "currency": "USD",
     "availability": "in_stock",
     "url": "https://example.com/seed/novamart/lum-lumia5",
-    "price_updated_at": "2026-12-07T00:00:00+00:00",
+    "price_age_days": 3,
     "specs": {
       "storage_gb": 128,
       "ram_gb": 6,
@@ -316,7 +316,7 @@
     "currency": "JOD",
     "availability": "in_stock",
     "url": "https://example.com/seed/ammandigital/lum-lumia5",
-    "price_updated_at": "2026-11-10T00:00:00+00:00",
+    "price_age_days": 30,
     "specs": {
       "storage_gb": 128,
       "ram_gb": 6,
@@ -335,7 +335,7 @@
     "currency": "USD",
     "availability": "in_stock",
     "url": "https://example.com/seed/novamart/lum-lumia7",
-    "price_updated_at": "2026-12-09T00:00:00+00:00",
+    "price_age_days": 1,
     "specs": {
       "storage_gb": 256,
       "ram_gb": 8,
@@ -354,7 +354,7 @@
     "currency": "JOD",
     "availability": "in_stock",
     "url": "https://example.com/seed/ammandigital/ori-pulsex",
-    "price_updated_at": "2026-12-09T00:00:00+00:00",
+    "price_age_days": 1,
     "specs": {
       "storage_gb": 256,
       "ram_gb": 12,
@@ -373,7 +373,7 @@
     "currency": "USD",
     "availability": "in_stock",
     "url": "https://example.com/seed/novamart/ori-pulsex",
-    "price_updated_at": "2026-12-07T00:00:00+00:00",
+    "price_age_days": 3,
     "specs": {
       "storage_gb": 256,
       "ram_gb": 12,
@@ -392,7 +392,7 @@
     "currency": "JOD",
     "availability": "in_stock",
     "url": "https://example.com/seed/ammandigital/kes-kmini",
-    "price_updated_at": "2026-12-09T00:00:00+00:00",
+    "price_age_days": 1,
     "specs": {
       "storage_gb": 64,
       "ram_gb": 4,
@@ -411,7 +411,7 @@
     "currency": "USD",
     "availability": "in_stock",
     "url": "https://example.com/seed/novamart/kes-kmax",
-    "price_updated_at": "2026-11-10T00:00:00+00:00",
+    "price_age_days": 30,
     "specs": {
       "storage_gb": 256,
       "ram_gb": 8,
@@ -430,7 +430,7 @@
     "currency": "JOD",
     "availability": "in_stock",
     "url": "https://example.com/seed/ammandigital/kes-kmax",
-    "price_updated_at": "2026-12-10T00:00:00+00:00",
+    "price_age_days": 0,
     "specs": {
       "storage_gb": 256,
       "ram_gb": 8,
@@ -449,7 +449,7 @@
     "currency": "JOD",
     "availability": "in_stock",
     "url": "https://example.com/seed/ammandigital/son-quiet700",
-    "price_updated_at": "2026-12-08T00:00:00+00:00",
+    "price_age_days": 2,
     "specs": {
       "type": "over-ear",
       "anc": true,
@@ -467,7 +467,7 @@
     "currency": "JOD",
     "availability": "out_of_stock",
     "url": "https://example.com/seed/ammandigital/son-budspro",
-    "price_updated_at": "2026-11-28T00:00:00+00:00",
+    "price_age_days": 12,
     "specs": {
       "type": "in-ear",
       "anc": true,
@@ -485,7 +485,7 @@
     "currency": "SAR",
     "availability": null,
     "url": "https://example.com/seed/souqtech/son-budspro",
-    "price_updated_at": "2026-12-09T00:00:00+00:00",
+    "price_age_days": 1,
     "specs": {
       "type": "in-ear",
       "anc": true,
@@ -503,7 +503,7 @@
     "currency": "JOD",
     "availability": "out_of_stock",
     "url": "https://example.com/seed/ammandigital/son-budslite",
-    "price_updated_at": "2026-12-08T00:00:00+00:00",
+    "price_age_days": 2,
     "specs": {
       "type": "in-ear",
       "anc": false,
@@ -521,7 +521,7 @@
     "currency": "JOD",
     "availability": "out_of_stock",
     "url": "https://example.com/seed/ammandigital/ori-studiom",
-    "price_updated_at": "2026-12-09T00:00:00+00:00",
+    "price_age_days": 1,
     "specs": {
       "type": "over-ear",
       "anc": false,
@@ -539,7 +539,7 @@
     "currency": "SAR",
     "availability": "in_stock",
     "url": "https://example.com/seed/souqtech/ori-studiom",
-    "price_updated_at": "2026-12-10T00:00:00+00:00",
+    "price_age_days": 0,
     "specs": {
       "type": "over-ear",
       "anc": false,
@@ -557,7 +557,7 @@
     "currency": "USD",
     "availability": "out_of_stock",
     "url": "https://example.com/seed/novamart/lum-travelanc",
-    "price_updated_at": "2026-11-10T00:00:00+00:00",
+    "price_age_days": 30,
     "specs": {
       "type": "over-ear",
       "anc": true,
@@ -575,7 +575,7 @@
     "currency": "JOD",
     "availability": "out_of_stock",
     "url": "https://example.com/seed/ammandigital/kes-sportfit",
-    "price_updated_at": "2026-12-05T00:00:00+00:00",
+    "price_age_days": 5,
     "specs": {
       "type": "in-ear",
       "anc": false,
@@ -593,7 +593,7 @@
     "currency": "USD",
     "availability": "in_stock",
     "url": "https://example.com/seed/novamart/kes-sportfit",
-    "price_updated_at": "2026-12-05T00:00:00+00:00",
+    "price_age_days": 5,
     "specs": {
       "type": "in-ear",
       "anc": false,
@@ -611,9 +611,9 @@
     "currency": "JOD",
     "availability": "in_stock",
     "url": "https://example.com/seed/ammandigital/vis-view24",
-    "price_updated_at": "2026-11-28T00:00:00+00:00",
+    "price_age_days": 12,
     "specs": {
-      "size_in": 24,
+      "screen_in": 24,
       "resolution": "1920x1080",
       "refresh_hz": 75,
       "panel": "IPS"
@@ -629,9 +629,9 @@
     "currency": "JOD",
     "availability": "in_stock",
     "url": "https://example.com/seed/ammandigital/vis-view27qhd",
-    "price_updated_at": "2026-12-07T00:00:00+00:00",
+    "price_age_days": 3,
     "specs": {
-      "size_in": 27,
+      "screen_in": 27,
       "resolution": "2560x1440",
       "refresh_hz": 144,
       "panel": "IPS"
@@ -647,9 +647,9 @@
     "currency": "SAR",
     "availability": "in_stock",
     "url": "https://example.com/seed/souqtech/vis-view27qhd",
-    "price_updated_at": "2026-11-28T00:00:00+00:00",
+    "price_age_days": 12,
     "specs": {
-      "size_in": 27,
+      "screen_in": 27,
       "resolution": "2560x1440",
       "refresh_hz": 144,
       "panel": "IPS"
@@ -665,9 +665,9 @@
     "currency": "JOD",
     "availability": "in_stock",
     "url": "https://example.com/seed/ammandigital/vis-view324k",
-    "price_updated_at": "2026-12-05T00:00:00+00:00",
+    "price_age_days": 5,
     "specs": {
-      "size_in": 32,
+      "screen_in": 32,
       "resolution": "3840x2160",
       "refresh_hz": 60,
       "panel": "VA"
@@ -683,9 +683,9 @@
     "currency": "JOD",
     "availability": "in_stock",
     "url": "https://example.com/seed/ammandigital/ori-arena27",
-    "price_updated_at": "2026-12-05T00:00:00+00:00",
+    "price_age_days": 5,
     "specs": {
-      "size_in": 27,
+      "screen_in": 27,
       "resolution": "2560x1440",
       "refresh_hz": 240,
       "panel": "OLED"
@@ -701,9 +701,9 @@
     "currency": "SAR",
     "availability": "in_stock",
     "url": "https://example.com/seed/souqtech/ori-arena27",
-    "price_updated_at": "2026-11-10T00:00:00+00:00",
+    "price_age_days": 30,
     "specs": {
-      "size_in": 27,
+      "screen_in": 27,
       "resolution": "2560x1440",
       "refresh_hz": 240,
       "panel": "OLED"
@@ -719,9 +719,9 @@
     "currency": "JOD",
     "availability": null,
     "url": "https://example.com/seed/ammandigital/lum-office24",
-    "price_updated_at": "2026-12-05T00:00:00+00:00",
+    "price_age_days": 5,
     "specs": {
-      "size_in": 24,
+      "screen_in": 24,
       "resolution": "1920x1080",
       "refresh_hz": 60,
       "panel": "IPS"
@@ -737,7 +737,7 @@
     "currency": "JOD",
     "availability": "in_stock",
     "url": "https://example.com/seed/ammandigital/zen-slate11",
-    "price_updated_at": "2026-12-10T00:00:00+00:00",
+    "price_age_days": 0,
     "specs": {
       "storage_gb": 128,
       "screen_in": 11,
@@ -755,7 +755,7 @@
     "currency": "SAR",
     "availability": "in_stock",
     "url": "https://example.com/seed/souqtech/zen-slate11",
-    "price_updated_at": "2026-11-10T00:00:00+00:00",
+    "price_age_days": 30,
     "specs": {
       "storage_gb": 128,
       "screen_in": 11,
@@ -773,7 +773,7 @@
     "currency": "USD",
     "availability": "in_stock",
     "url": "https://example.com/seed/novamart/zen-slate13",
-    "price_updated_at": "2026-12-05T00:00:00+00:00",
+    "price_age_days": 5,
     "specs": {
       "storage_gb": 256,
       "screen_in": 13,
@@ -791,7 +791,7 @@
     "currency": "USD",
     "availability": "in_stock",
     "url": "https://example.com/seed/novamart/lum-tab10",
-    "price_updated_at": "2026-11-10T00:00:00+00:00",
+    "price_age_days": 30,
     "specs": {
       "storage_gb": 64,
       "screen_in": 10.1,
@@ -809,7 +809,7 @@
     "currency": "SAR",
     "availability": "in_stock",
     "url": "https://example.com/seed/souqtech/lum-tab10",
-    "price_updated_at": "2026-12-07T00:00:00+00:00",
+    "price_age_days": 3,
     "specs": {
       "storage_gb": 64,
       "screen_in": 10.1,
@@ -827,7 +827,7 @@
     "currency": "SAR",
     "availability": "out_of_stock",
     "url": "https://example.com/seed/souqtech/kes-kidstab8",
-    "price_updated_at": "2026-12-05T00:00:00+00:00",
+    "price_age_days": 5,
     "specs": {
       "storage_gb": 32,
       "screen_in": 8,

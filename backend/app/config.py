@@ -17,9 +17,14 @@ class Settings(BaseSettings):
     llm_model: str = ""
     llm_api_key: str = ""
 
+    # Live product source. Point it at a wrong address to see how a failed source is handled.
+    live_api_url: str = "https://dummyjson.com/products"
+
     # App
     database_url: str = "sqlite:///./data/app.db"
     frontend_origin: str = "http://localhost:3000"
+    # If set, every request must send it in the X-Access-Key header. Empty = open, for local use.
+    access_key: str = ""
 
     # Agent safety limits
     max_agent_steps: int = 6          # stop the agent loop after this many steps
@@ -37,5 +42,10 @@ RANK_WEIGHTS = {
     "availability": 0.2,  # in stock is better
     "freshness": 0.1,     # the price was updated recently
 }
+
+# US dollars per 1 million tokens (input, output), paid tier, from the Gemini docs in
+# November 2026: https://ai.google.dev/gemini-api/docs/pricing
+# We use the free tier, so this only shows what a search WOULD cost.
+LLM_PRICES = {"gemini-3.5-flash-lite": (0.30, 2.50)}
 
 settings = Settings()

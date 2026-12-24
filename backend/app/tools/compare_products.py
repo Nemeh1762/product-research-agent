@@ -58,6 +58,7 @@ def compare_products(
     return Comparison(
         currency=currency,
         rates_date=RATES_DATE,
+        weights=RANK_WEIGHTS,
         products=kept,
         excluded=excluded,
         warnings=warnings,
