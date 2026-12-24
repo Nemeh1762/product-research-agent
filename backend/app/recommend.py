@@ -168,13 +168,13 @@ def tidy(number: float | None) -> float | int | None:
 # The LLM sometimes copies a spec's name from our data, such as "ram_gb", into its text.
 SPEC_WORDS = {
     "ram_gb": {"en": "RAM", "ar": "RAM"},
-    "storage_gb": {"en": "storage", "ar": "التخزين"},
-    "screen_in": {"en": "screen size", "ar": "حجم الشاشة"},
-    "refresh_hz": {"en": "refresh rate", "ar": "معدل التحديث"},
-    "battery_mah": {"en": "battery capacity", "ar": "سعة البطارية"},
-    "battery_h": {"en": "battery life", "ar": "عمر البطارية"},
-    "camera_mp": {"en": "camera resolution", "ar": "دقة الكاميرا"},
-    "weight_kg": {"en": "weight", "ar": "الوزن"},
+    "storage_gb": {"en": "storage", "ar": "تخزين"},
+    "screen_in": {"en": "screen size", "ar": "حجم شاشة"},
+    "refresh_hz": {"en": "refresh rate", "ar": "معدل تحديث"},
+    "battery_mah": {"en": "battery capacity", "ar": "سعة بطارية"},
+    "battery_h": {"en": "battery life", "ar": "عمر بطارية"},
+    "camera_mp": {"en": "camera resolution", "ar": "دقة كاميرا"},
+    "weight_kg": {"en": "weight", "ar": "وزن"},
 }
 
 
@@ -182,6 +182,8 @@ def to_claim(text: str, shown: dict[int, ComparedProduct], language: str) -> Cla
     """Replace {1} with the real name and "ram_gb" with "RAM". Keep the numbers as citations."""
     for spec, words in SPEC_WORDS.items():
         text = re.sub(rf"(?<![a-z_]){spec}(?![a-z_])", words[language], text, flags=re.IGNORECASE)
+    # Before a Latin word Arabic writes "بـ RAM", but before an Arabic word it joins: "بوزن".
+    text = re.sub(r"\bبـ (?=[\u0621-\u064a])", "ب", text)
     cites = list(dict.fromkeys(int(n) for n in PLACEHOLDER.findall(text)))
     return Claim(text=PLACEHOLDER.sub(lambda m: shown[int(m[1])].name, text), cites=cites)
 

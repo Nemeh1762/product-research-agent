@@ -73,6 +73,12 @@ def test_spec_names_from_our_data_are_shown_as_words():
     assert "has a RAM of 16." in result.recommendation.claims[0].text
 
 
+def test_arabic_spec_names_fit_the_sentence():
+    result, _ = run(["يأتي {1} بـ weight_kg يبلغ 16 وبذاكرة ram_gb تبلغ 16."], language="ar")
+    text = result.recommendation.claims[0].text
+    assert "بوزن يبلغ" in text and "RAM تبلغ 16" in text
+
+
 # --- Rejected answers ---
 
 
